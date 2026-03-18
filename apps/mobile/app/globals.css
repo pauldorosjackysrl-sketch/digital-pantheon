@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ============================================
+   PANTHEON MOBILE - DIVINE DESIGN SYSTEM
+   ============================================ */
+
+@theme {
+  /* Core Pantheon Colors */
+  --color-pantheon-gold: #D4AF37;
+  --color-pantheon-gold-light: #F4E4A6;
+  --color-pantheon-gold-dark: #B8941F;
+  --color-pantheon-marble: #FAF9F6;
+  --color-pantheon-marble-warm: #F5F1E8;
+  --color-pantheon-marble-vein: #D4D0C8;
+  --color-pantheon-dark: #0D1117;
+  --color-pantheon-navy: #1a1f2e;
+  --color-pantheon-navy-light: #252b3d;
+  --color-pantheon-column: #E8E4DC;
+  --color-pantheon-bronze: #8B7355;
+  --color-pantheon-olive: #6B8E23;
+
+  /* Legacy Pantheon Colors (for compatibility) */
+  --color-pantheon-primary: #6366f1;
+  --color-pantheon-secondary: #8b5cf6;
+  --color-pantheon-accent: #f59e0b;
+  --color-pantheon-success: #10b981;
+  --color-pantheon-danger: #ef4444;
+  --color-pantheon-warning: #f59e0b;
+  --color-pantheon-info: #3b82f6;
+  --color-pantheon-dark: #1e1b4b;
+  --color-pantheon-light: #f8fafc;
+  
+  /* Agent Colors */
+  --color-agent-zeus: #fbbf24;
+  --color-agent-hermes: #06b6d4;
+  --color-agent-athena: #8b5cf6;
+  --color-agent-hephaestus: #f97316;
+  --color-agent-aphrodite: #ec4899;
+  --color-agent-thoth: #10b981;
+  --color-agent-apollo: #6366f1;
+  
+  /* Font Family */
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Animations */
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-bounce-subtle: bounceSubtle 0.5s ease-in-out;
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes bounceSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ============================================
+   MOBILE SAFE AREA UTILITIES
+   ============================================ */
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Bottom safe area for fixed elements */
+.bottom-safe {
+  bottom: env(safe-area-inset-bottom);
+}
+
+/* ============================================
+   SCROLLBAR UTILITIES
+   ============================================ */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   MARBLE BACKGROUND TEXTURES
+   ============================================ */
+
+/* Classic White Marble */
+.marble-bg {
+  background-color: #FAF9F6;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(212, 208, 200, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(212, 208, 200, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+  position: relative;
+}
+
+.marble-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(120deg, transparent 40%, rgba(212, 208, 200, 0.1) 50%, transparent 60%),
+    linear-gradient(-60deg, transparent 30%, rgba(180, 175, 165, 0.08) 45%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Dark Temple Marble */
+.marble-dark {
+  background-color: #1a1f2e;
+  background-image: 
+    radial-gradient(ellipse at 30% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(139, 115, 85, 0.1) 0%, transparent 40%);
+}
+
+/* ============================================
+   DIVINE GLOW EFFECTS
+   ============================================ */
+
+/* Golden Divine Glow */
+.divine-glow {
+  box-shadow: 
+    0 0 20px rgba(212, 175, 55, 0.3),
+    0 0 40px rgba(212, 175, 55, 0.2),
+    0 0 60px rgba(212, 175, 55, 0.1);
+}
+
+.divine-glow-hover:hover {
+  box-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.5),
+    0 0 60px rgba(212, 175, 55, 0.3),
+    0 0 90px rgba(212, 175, 55, 0.2);
+}
+
+/* Card Divine Aura */
+.divine-aura {
+  position: relative;
+}
+
+.divine-aura::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, 
+    rgba(212, 175, 55, 0.6) 0%, 
+    transparent 30%, 
+    transparent 70%, 
+    rgba(212, 175, 55, 0.6) 100%
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.divine-aura:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   ANIMATIONS - DIVINE PRESENCE
+   ============================================ */
+
+/* Shimmer Effect */
+@keyframes divine-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.divine-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.3) 50%,
+    rgba(212, 175, 55, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: divine-shimmer 3s ease-in-out infinite;
+}
+
+/* Gold Pulse */
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.7), 0 0 60px rgba(212, 175, 55, 0.4); }
+}
+
+.gold-pulse {
+  animation: gold-pulse 2s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.divine-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ============================================
+   TYPOGRAPHY ENHANCEMENTS
+   ============================================ */
+
+/* Golden Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(180deg, #F4E4A6 0%, #D4AF37 50%, #B8941F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #F4E4A6;
+}
+
+/* ============================================
+   MOBILE-SPECIFIC UTILITIES
+   ============================================ */
+
+/* Touch Action Utilities */
+.touch-pan-y {
+  touch-action: pan-y;
+}
+
+.touch-none {
+  touch-action: none;
+}
+
+/* Prevent Text Selection */
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Hardware Acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background-color: #0D1117;
+  color: #FAF9F6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root, #__next {
+  min-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent pull-to-refresh on mobile but allow scrolling */
+@supports (-webkit-touch-callout: none) {
+  body {
+    overscroll-behavior-y: auto;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
