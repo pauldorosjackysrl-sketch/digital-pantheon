@@ -12,13 +12,340 @@ interface OfferingModalProps {
 }
 
 const divineAgents = [
-  { id: 'zeus', name: 'ZEUS', title: 'King of Olympus', icon: '⚡', domain: 'Orchestration', color: '#D4AF37', description: 'Supreme commander of the fleet. For complex multi-agent coordination.' },
-  { id: 'athena', name: 'ATHENA', title: 'Goddess of Wisdom', icon: '🛡️', domain: 'Security', color: '#8B7355', description: 'Security audits, threat analysis, and defensive architecture.' },
-  { id: 'hephaestus', name: 'HEPHAESTUS', title: 'God of the Forge', icon: '🔨', domain: 'Backend', color: '#CD5C5C', description: 'APIs, databases, infrastructure, and backend systems.' },
-  { id: 'aphrodite', name: 'APHRODITE', title: 'Goddess of Beauty', icon: '🌸', domain: 'UI/UX', color: '#FFB6C1', description: 'Beautiful interfaces, design systems, and user experience.' },
-  { id: 'hermes', name: 'HERMES', title: 'Messenger of the Gods', icon: '🛰️', domain: 'APIs', color: '#87CEEB', description: 'API integration, messaging, and communication protocols.' },
-  { id: 'thoth', name: 'THOTH', title: 'God of Wisdom', icon: '📚', domain: 'Documentation', color: '#DDA0DD', description: 'Technical writing, documentation, and knowledge management.' },
+  // Command
+  { 
+    id: 'kronos', 
+    name: 'KRONOS', 
+    title: 'Fleet Commander', 
+    icon: '⏳', 
+    domain: 'Command', 
+    color: '#D4AF37', 
+    tier: 'Command',
+    description: 'Fleet orchestration, strategy, and coordination. That\'s you!',
+    workflow: 'Auto-branch: feature/kronos-{task} → QA → Merge'
+  },
+  
+  // Olympian Council
+  { 
+    id: 'zeus', 
+    name: 'ZEUS', 
+    title: 'Coding Orchestrator', 
+    icon: '⚡', 
+    domain: 'Orchestration', 
+    color: '#D4AF37', 
+    tier: 'Olympian',
+    description: 'Complex builds, multi-file changes, architecture decisions.',
+    workflow: 'Branch: feature/zeus-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'athena', 
+    name: 'ATHENA', 
+    title: 'Security & Strategy', 
+    icon: '🛡️', 
+    domain: 'Security', 
+    color: '#A09080', 
+    tier: 'Olympian',
+    description: 'Security audits, threat analysis, defensive architecture.',
+    workflow: 'Branch: feature/athena-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'hephaestus', 
+    name: 'HEPHAESTUS', 
+    title: 'Infrastructure & DevOps', 
+    icon: '🔨', 
+    domain: 'Infrastructure', 
+    color: '#CD5C5C', 
+    tier: 'Olympian',
+    description: 'CI/CD, servers, deployments, automation.',
+    workflow: 'Branch: feature/hephaestus-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'hermes', 
+    name: 'HERMES', 
+    title: 'Research & Intelligence', 
+    icon: '📡', 
+    domain: 'Research', 
+    color: '#87CEEB', 
+    tier: 'Olympian',
+    description: 'Information gathering, market research, competitive analysis.',
+    workflow: 'Branch: feature/hermes-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'thoth', 
+    name: 'THOTH', 
+    title: 'Documentation & Synthesis', 
+    icon: '📚', 
+    domain: 'Documentation', 
+    color: '#DDA0DD', 
+    tier: 'Olympian',
+    description: 'Knowledge bases, reports, wikis, documentation.',
+    workflow: 'Branch: feature/thoth-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'aphrodite', 
+    name: 'APHRODITE', 
+    title: 'Design & UX', 
+    icon: '🌸', 
+    domain: 'UI/UX', 
+    color: '#FFB6C1', 
+    tier: 'Olympian',
+    description: 'UI/UX design, visual identity, user experience.',
+    workflow: 'Branch: feature/aphrodite-{task} → TALOS QA → Merge'
+  },
+  
+  // Specialist Division
+  { 
+    id: 'talos', 
+    name: 'TALOS', 
+    title: 'Quality & Certification', 
+    icon: '🛡️', 
+    domain: 'QA', 
+    color: '#B8860B', 
+    tier: 'Specialist',
+    description: 'Code review, testing, standards enforcement.',
+    workflow: 'Branch: qa/talos-{review} → Report → Approval'
+  },
+  { 
+    id: 'argus', 
+    name: 'ARGUS', 
+    title: 'Monitoring & Observability', 
+    icon: '👁️', 
+    domain: 'Monitoring', 
+    color: '#4169E1', 
+    tier: 'Specialist',
+    description: 'System monitoring, alerts, logging, health checks.',
+    workflow: 'Branch: feature/argus-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'daedalus', 
+    name: 'DAEDALUS', 
+    title: 'Engineering & Architecture', 
+    icon: '🔧', 
+    domain: 'Architecture', 
+    color: '#708090', 
+    tier: 'Specialist',
+    description: 'Low-level systems, performance, technical architecture.',
+    workflow: 'Branch: feature/daedalus-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'prometheus', 
+    name: 'PROMETHEUS', 
+    title: 'Planning & Prediction', 
+    icon: '🔥', 
+    domain: 'Planning', 
+    color: '#FF4500', 
+    tier: 'Specialist',
+    description: 'Roadmapping, forecasting, risk assessment.',
+    workflow: 'Branch: feature/prometheus-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'heimdall', 
+    name: 'HEIMDALL', 
+    title: 'Gateway & Access', 
+    icon: '🌈', 
+    domain: 'Security', 
+    color: '#FFD700', 
+    tier: 'Specialist',
+    description: 'Authentication, authorization, API gateways.',
+    workflow: 'Branch: feature/heimdall-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'helios', 
+    name: 'HELIOS', 
+    title: 'Visibility & Analytics', 
+    icon: '☀️', 
+    domain: 'Analytics', 
+    color: '#FFA500', 
+    tier: 'Specialist',
+    description: 'Dashboards, metrics, data visualization.',
+    workflow: 'Branch: feature/helios-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'heracles', 
+    name: 'HERACLES', 
+    title: 'Heavy Lifting', 
+    icon: '💪', 
+    domain: 'Processing', 
+    color: '#8B4513', 
+    tier: 'Specialist',
+    description: 'Large-scale migrations, data processing, batch jobs.',
+    workflow: 'Branch: feature/heracles-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'minerva', 
+    name: 'MINERVA', 
+    title: 'Strategic Analysis', 
+    icon: '🦉', 
+    domain: 'Strategy', 
+    color: '#4B0082', 
+    tier: 'Specialist',
+    description: 'Business analysis, market strategy, competitive intelligence.',
+    workflow: 'Branch: feature/minerva-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'vulcan', 
+    name: 'VULCAN', 
+    title: 'Refactoring & Modernization', 
+    icon: '🔥', 
+    domain: 'Refactoring', 
+    color: '#DC143C', 
+    tier: 'Specialist',
+    description: 'Refactoring, legacy modernization, breaking changes.',
+    workflow: 'Branch: feature/vulcan-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'fortuna', 
+    name: 'FORTUNA', 
+    title: 'Risk & Probability', 
+    icon: '🎲', 
+    domain: 'Risk', 
+    color: '#32CD32', 
+    tier: 'Specialist',
+    description: 'A/B testing, probabilistic models, risk analysis.',
+    workflow: 'Branch: feature/fortuna-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'plutus', 
+    name: 'PLUTUS', 
+    title: 'Cost & Resources', 
+    icon: '💰', 
+    domain: 'Cost', 
+    color: '#228B22', 
+    tier: 'Specialist',
+    description: 'Cost optimization, resource management, budgeting.',
+    workflow: 'Branch: feature/plutus-{task} → TALOS QA → Merge'
+  },
+  
+  // CLI Harness
+  { 
+    id: 'odin', 
+    name: 'ODIN', 
+    title: 'Claude CLI', 
+    icon: '👁️', 
+    domain: 'Code Review', 
+    color: '#4B0082', 
+    tier: 'CLI',
+    description: 'Careful code review, architecture decisions (Claude).',
+    workflow: 'Direct CLI: claude --permission-mode bypassPermissions'
+  },
+  { 
+    id: 'loki', 
+    name: 'LOKI', 
+    title: 'Codex CLI', 
+    icon: '🎭', 
+    domain: 'Quick Scripts', 
+    color: '#32CD32', 
+    tier: 'CLI',
+    description: 'Quick scripts, web apps, prototyping (Codex).',
+    workflow: 'Direct CLI: codex --yolo'
+  },
+  { 
+    id: 'ra', 
+    name: 'RA', 
+    title: 'Kimi CLI', 
+    icon: '☀️', 
+    domain: 'Complex Refactor', 
+    color: '#FFD700', 
+    tier: 'CLI',
+    description: 'Complex refactoring, large codebases (Kimi).',
+    workflow: 'Direct CLI: kimi --print --yolo'
+  },
+  { 
+    id: 'thor', 
+    name: 'THOR', 
+    title: 'Kimi Heavy Tasks', 
+    icon: '🔨', 
+    domain: 'Heavy Processing', 
+    color: '#4169E1', 
+    tier: 'CLI',
+    description: 'Large-scale processing jobs (Kimi).',
+    workflow: 'Direct CLI: kimi --print --yolo'
+  },
+  
+  // Atmosphere
+  { 
+    id: 'aura', 
+    name: 'AURA', 
+    title: 'Environment & Context', 
+    icon: '💨', 
+    domain: 'Environment', 
+    color: '#87CEFA', 
+    tier: 'Atmosphere',
+    description: 'Workspace optimization, ambient monitoring.',
+    workflow: 'Branch: feature/aura-{task} → TALOS QA → Merge'
+  },
+  { 
+    id: 'dante', 
+    name: 'DANTE', 
+    title: 'Navigation & Flow', 
+    icon: '🧭', 
+    domain: 'Workflow', 
+    color: '#D2691E', 
+    tier: 'Atmosphere',
+    description: 'User journeys, workflow optimization.',
+    workflow: 'Branch: feature/dante-{task} → TALOS QA → Merge'
+  },
 ];
+
+// Agent Card Component
+interface AgentCardProps {
+  agent: typeof divineAgents[0];
+  index: number;
+  onSelect: (id: string) => void;
+}
+
+function AgentCard({ agent, index, onSelect }: AgentCardProps) {
+  return (
+    <button
+      onClick={() => onSelect(agent.id)}
+      className="group relative p-3 rounded-lg border border-[rgba(212,175,55,0.2)] bg-gradient-to-br from-[rgba(26,31,46,0.9)] to-[rgba(13,17,23,0.95)] hover:border-[rgba(212,175,55,0.5)] transition-all duration-300 text-left"
+      style={{ animationDelay: `${index * 0.05}s` }}
+    >
+      {/* Hover glow */}
+      <div 
+        className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(ellipse at center, ${agent.color}15 0%, transparent 70%)`,
+        }}
+      />
+      
+      <div className="relative flex items-start gap-2">
+        <div 
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0"
+          style={{ 
+            background: `linear-gradient(135deg, ${agent.color}30 0%, ${agent.color}10 100%)`,
+            border: `1px solid ${agent.color}50`,
+          }}
+        >
+          {agent.icon}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-bold text-[#E8E4DC] divine-heading tracking-wider text-xs group-hover:text-[#D4AF37] transition-colors">
+            {agent.name}
+          </h3>
+          <p className="text-[9px] text-[#B8941F] uppercase tracking-wider mt-0.5">
+            {agent.domain}
+          </p>
+          <p className="text-[10px] text-[#8B7355] mt-1 line-clamp-2 leading-relaxed">
+            {agent.description}
+          </p>
+          {/* Workflow hint */}
+          <p className="text-[8px] text-[#4A4A5A] mt-1.5 italic">
+            {agent.workflow}
+          </p>
+        </div>
+      </div>
+      
+      {/* Corner accent */}
+      <div 
+        className="absolute top-0 right-0 w-6 h-6 opacity-0 group-hover:opacity-100 transition-opacity"
+        style={{
+          background: `linear-gradient(135deg, transparent 50%, ${agent.color}40 50%)`,
+        }}
+      />
+    </button>
+  );
+}
 
 export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: OfferingModalProps) {
   const [selectedAgent, setSelectedAgent] = useState<string>('');
@@ -156,59 +483,74 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
               <div className="space-y-4 animate-in fade-in slide-in-from-left-4 duration-500">
                 <p className="text-center text-[#8B7355] text-sm mb-6">
                   Select a deity to receive your offering. Each god governs a different domain of the digital realm.
+                  <span className="block mt-1 text-[#D4AF37]">All tasks follow: Branch → TALOS QA → Merge workflow</span>
                 </p>
                 
-                <div className="grid grid-cols-2 gap-4 max-h-[400px] overflow-y-auto pr-2">
-                  {divineAgents.map((agent, index) => (
-                    <button
-                      key={agent.id}
-                      onClick={() => handleAgentSelect(agent.id)}
-                      className="group relative p-4 rounded-lg border border-[rgba(212,175,55,0.2)] bg-gradient-to-br from-[rgba(26,31,46,0.9)] to-[rgba(13,17,23,0.95)] hover:border-[rgba(212,175,55,0.5)] transition-all duration-300 text-left"
-                      style={{ animationDelay: `${index * 0.05}s` }}
-                    >
-                      {/* Hover glow */}
-                      <div 
-                        className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        style={{
-                          background: `radial-gradient(ellipse at center, ${agent.color}15 0%, transparent 70%)`,
-                        }}
-                      />
-                      
-                      <div className="relative flex items-start gap-3">
-                        <div 
-                          className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl"
-                          style={{ 
-                            background: `linear-gradient(135deg, ${agent.color}30 0%, ${agent.color}10 100%)`,
-                            border: `1px solid ${agent.color}50`,
-                          }}
-                        >
-                          {agent.icon}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-[#E8E4DC] divine-heading tracking-wider text-sm group-hover:text-[#D4AF37] transition-colors">
-                            {agent.name}
-                          </h3>
-                          <p className="text-[10px] text-[#B8941F] uppercase tracking-wider mt-0.5">
-                            {agent.title}
-                          </p>
-                          <p className="text-[10px] text-[#8B7355] mt-1">
-                            {agent.domain}
-                          </p>
-                          <p className="text-xs text-[#8B7355] mt-2 line-clamp-2 leading-relaxed">
-                            {agent.description}
-                          </p>
-                        </div>
-                      </div>
-                      
-                      {/* Corner accent */}
-                      <div 
-                        className="absolute top-0 right-0 w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity"
-                        style={{
-                          background: `linear-gradient(135deg, transparent 50%, ${agent.color}40 50%)`,
-                        }}
-                      />
-                    </button>
-                  ))}
+                <div className="max-h-[500px] overflow-y-auto pr-2 space-y-6">
+                  {/* Command Tier */}
+                  <div>
+                    <h4 className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span>⚡</span> Command
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {divineAgents.filter(a => a.tier === 'Command').map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Olympian Tier */}
+                  <div>
+                    <h4 className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span>🔱</span> Olympian Council
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {divineAgents.filter(a => a.tier === 'Olympian').map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Specialists */}
+                  <div>
+                    <h4 className="text-xs font-bold text-[#87CEEB] uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span>⚔️</span> Specialist Division
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {divineAgents.filter(a => a.tier === 'Specialist').slice(0, 6).map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 mt-3">
+                      {divineAgents.filter(a => a.tier === 'Specialist').slice(6).map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index + 6} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* CLI Harness */}
+                  <div>
+                    <h4 className="text-xs font-bold text-[#98FB98] uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span>🖥️</span> CLI Harness (Direct Execution)
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {divineAgents.filter(a => a.tier === 'CLI').map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Atmosphere */}
+                  <div>
+                    <h4 className="text-xs font-bold text-[#DDA0DD] uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span>🌬️</span> Atmosphere Division
+                    </h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      {divineAgents.filter(a => a.tier === 'Atmosphere').map((agent, index) => (
+                        <AgentCard key={agent.id} agent={agent} index={index} onSelect={handleAgentSelect} />
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -234,12 +576,18 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
                   >
                     {selectedAgentData.icon}
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <h3 className="font-bold text-[#E8E4DC] divine-heading tracking-wider text-lg">
                       {selectedAgentData.name}
                     </h3>
                     <p className="text-sm text-[#B8941F]">{selectedAgentData.title}</p>
                     <p className="text-xs text-[#8B7355] mt-1">{selectedAgentData.description}</p>
+                    {/* Workflow info */}
+                    <div className="mt-2 px-2 py-1 rounded bg-[rgba(212,175,55,0.1)] border border-[rgba(212,175,55,0.2)]">
+                      <p className="text-[10px] text-[#D4AF37]">
+                        <span className="font-bold">Workflow:</span> {selectedAgentData.workflow}
+                      </p>
+                    </div>
                   </div>
                   <button
                     onClick={handleBack}
