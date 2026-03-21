@@ -99,7 +99,7 @@ export function formatRelativeTime(dateString: string): string {
   return formatDate(dateString);
 }
 
-export async function fetchProjects(): Promise<Project[]> {
+export async function getAllProjects(): Promise<Project[]> {
   const response = await fetch('/api/projects');
   if (!response.ok) {
     throw new Error('Failed to fetch projects');
