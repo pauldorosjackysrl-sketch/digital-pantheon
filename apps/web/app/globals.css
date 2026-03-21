@@ -1,12 +1,594 @@
 @import "tailwindcss";
 
+/* ============================================
+   GREEK PANTHEON - DIVINE DESIGN SYSTEM
+   ============================================ */
+
 @theme {
+  /* Core Pantheon Colors */
   --color-pantheon-gold: #D4AF37;
-  --color-pantheon-dark: #1a1a2e;
-  --color-pantheon-light: #f5f5f5;
+  --color-pantheon-gold-light: #F4E4A6;
+  --color-pantheon-gold-dark: #B8941F;
+  --color-pantheon-marble: #FAF9F6;
+  --color-pantheon-marble-warm: #F5F1E8;
+  --color-pantheon-marble-vein: #D4D0C8;
+  --color-pantheon-dark: #0D1117;
+  --color-pantheon-navy: #1a1f2e;
+  --color-pantheon-navy-light: #252b3d;
+  --color-pantheon-column: #E8E4DC;
+  --color-pantheon-bronze: #A09080;
+  --color-pantheon-olive: #6B8E23;
 }
 
+/* ============================================
+   MARBLE BACKGROUND TEXTURES
+   ============================================ */
+
+/* Classic White Marble */
+.marble-bg {
+  background-color: #FAF9F6;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(212, 208, 200, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(212, 208, 200, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+  position: relative;
+}
+
+.marble-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(120deg, transparent 40%, rgba(212, 208, 200, 0.1) 50%, transparent 60%),
+    linear-gradient(-60deg, transparent 30%, rgba(180, 175, 165, 0.08) 45%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Dark Temple Marble */
+.marble-dark {
+  background-color: #1a1f2e;
+  background-image: 
+    radial-gradient(ellipse at 30% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(139, 115, 85, 0.1) 0%, transparent 40%);
+}
+
+/* Greek Column Texture */
+.column-texture {
+  background: linear-gradient(90deg, 
+    #E8E4DC 0%, 
+    #F5F1E8 15%, 
+    #FAF9F6 50%, 
+    #F5F1E8 85%, 
+    #E8E4DC 100%
+  );
+  position: relative;
+}
+
+.column-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(180, 175, 165, 0.1) 18px,
+    rgba(180, 175, 165, 0.1) 20px
+  );
+  pointer-events: none;
+}
+
+/* ============================================
+   DIVINE GLOW EFFECTS
+   ============================================ */
+
+/* Golden Divine Glow */
+.divine-glow {
+  box-shadow: 
+    0 0 20px rgba(212, 175, 55, 0.3),
+    0 0 40px rgba(212, 175, 55, 0.2),
+    0 0 60px rgba(212, 175, 55, 0.1);
+}
+
+.divine-glow-hover:hover {
+  box-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.5),
+    0 0 60px rgba(212, 175, 55, 0.3),
+    0 0 90px rgba(212, 175, 55, 0.2);
+}
+
+/* Inner Gold Glow */
+.gold-inner-glow {
+  box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+/* Card Divine Aura */
+.divine-aura {
+  position: relative;
+}
+
+.divine-aura::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, 
+    rgba(212, 175, 55, 0.6) 0%, 
+    transparent 30%, 
+    transparent 70%, 
+    rgba(212, 175, 55, 0.6) 100%
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.divine-aura:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   ANIMATIONS - DIVINE PRESENCE
+   ============================================ */
+
+/* Shimmer Effect for Divine Elements */
+@keyframes divine-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.divine-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.3) 50%,
+    rgba(212, 175, 55, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: divine-shimmer 3s ease-in-out infinite;
+}
+
+/* Gold Pulse for Active Elements */
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.7), 0 0 60px rgba(212, 175, 55, 0.4);
+  }
+}
+
+.gold-pulse {
+  animation: gold-pulse 2s ease-in-out infinite;
+}
+
+/* Floating Animation for Divine Cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.divine-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Ambient Glow Breathing */
+@keyframes breathe-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.breathe-glow {
+  animation: breathe-glow 3s ease-in-out infinite;
+}
+
+/* Lightning Flash Effect */
+@keyframes lightning {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  92%, 96% {
+    opacity: 0.8;
+  }
+  94%, 98% {
+    opacity: 0.3;
+  }
+}
+
+.lightning-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 0;
+  animation: lightning 8s infinite;
+  pointer-events: none;
+}
+
+/* Column Flute Shadow Animation */
+@keyframes column-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.column-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: column-shimmer 4s ease-in-out infinite;
+}
+
+/* ============================================
+   APHRODITE'S DESIGN ENHANCEMENTS
+   ============================================ */
+
+/* 1. Sidebar Nav CSS Classes */
+.nav-item {
+  background: rgba(26, 31, 46, 0.6);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  background: rgba(26, 31, 46, 0.9);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.6);
+  outline-offset: 2px;
+}
+
+/* 2. Card Entrance Animation */
+@keyframes card-ascend {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-entrance {
+  animation: card-ascend 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.card-entrance:nth-child(1) { animation-delay: 0s; }
+.card-entrance:nth-child(2) { animation-delay: 0.1s; }
+.card-entrance:nth-child(3) { animation-delay: 0.2s; }
+.card-entrance:nth-child(4) { animation-delay: 0.3s; }
+.card-entrance:nth-child(5) { animation-delay: 0.4s; }
+.card-entrance:nth-child(6) { animation-delay: 0.5s; }
+.card-entrance:nth-child(7) { animation-delay: 0.6s; }
+.card-entrance:nth-child(8) { animation-delay: 0.7s; }
+.card-entrance:nth-child(9) { animation-delay: 0.8s; }
+
+/* 3. Multi-Layer Card Shadows */
+.card-depth {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 8px 16px rgba(0, 0, 0, 0.2),
+    0 16px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.card-depth::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  pointer-events: none;
+}
+
+/* 4. Header Pediment Enhancement */
+.pediment-enhanced {
+  position: relative;
+}
+
+.pediment-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rem;
+  height: 2rem;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 175, 55, 0.4) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    transparent 100%
+  );
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  opacity: 0.6;
+}
+
+/* 5. Status Badge Enhancement */
+.status-badge {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 6. Living Load Bars */
+@keyframes load-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.load-bar-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.load-bar-animated::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: load-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes avatar-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.5));
+  }
+}
+
+.avatar-working {
+  animation: avatar-breathe 2s ease-in-out infinite;
+}
+
+/* ============================================
+   COMMANDER'S CHAMBER
+   ============================================ */
+
+.commander-shell {
+  background-color: #0a0a0f;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.08), transparent 0 24%),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.035), transparent 0 20%),
+    linear-gradient(180deg, rgba(8, 8, 12, 0.98), rgba(15, 15, 20, 0.98));
+}
+
+.commander-kronos-bubble {
+  border-color: rgba(212, 175, 55, 0.2);
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 255, 255, 0.04), transparent 45%),
+    radial-gradient(ellipse at 80% 75%, rgba(212, 175, 55, 0.03), transparent 50%),
+    linear-gradient(145deg, rgba(26, 26, 37, 0.95), rgba(18, 18, 26, 0.98));
+}
+
+.commander-user-bubble {
+  border-color: rgba(212, 175, 55, 0.3);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.05), transparent 40%),
+    radial-gradient(ellipse at 70% 75%, rgba(212, 175, 55, 0.05), transparent 50%),
+    linear-gradient(145deg, rgba(45, 35, 20, 0.92), rgba(35, 25, 15, 0.97));
+}
+
+.commander-avatar-glow {
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.2),
+    0 0 18px rgba(212, 175, 55, 0.25),
+    0 0 32px rgba(212, 175, 55, 0.15);
+}
+
+@keyframes commander-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.commander-dot {
+  animation: commander-bounce 0.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   GREEK DECORATIVE ELEMENTS
+   ============================================ */
+
+/* Laurel Wreath Border */
+.laurel-border {
+  position: relative;
+}
+
+.laurel-border::before,
+.laurel-border::after {
+  content: '🌿';
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.laurel-border::before {
+  left: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.laurel-border::after {
+  right: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Greek Key Pattern Border */
+.greek-key-border {
+  border-image: repeating-linear-gradient(
+    90deg,
+    #D4AF37 0px,
+    #D4AF37 10px,
+    transparent 10px,
+    transparent 15px,
+    #D4AF37 15px,
+    #D4AF37 25px,
+    transparent 25px,
+    transparent 30px
+  ) 1;
+}
+
+/* Pediment (Triangle Header) Shape */
+.pediment {
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+/* Column Capital Styling */
+.column-capital {
+  background: linear-gradient(180deg,
+    #D4AF37 0%,
+    #B8941F 50%,
+    #D4AF37 100%
+  );
+  position: relative;
+}
+
+.column-capital::before,
+.column-capital::after {
+  content: '';
+  position: absolute;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #F4E4A6, transparent);
+}
+
+.column-capital::before {
+  top: 30%;
+  left: 10%;
+  right: 10%;
+}
+
+.column-capital::after {
+  top: 60%;
+  left: 5%;
+  right: 5%;
+}
+
+/* ============================================
+   TYPOGRAPHY ENHANCEMENTS
+   ============================================ */
+
+/* Golden Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(180deg, #F4E4A6 0%, #D4AF37 50%, #B8941F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Marble Text Effect */
+.text-marble {
+  color: #FAF9F6;
+  text-shadow: 
+    1px 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Divine Heading Style */
+.divine-heading {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
 body {
-  background-color: #111827;
-  color: white;
+  background-color: #0D1117;
+  color: #FAF9F6;
+  font-family: 'Cinzel', 'Georgia', serif;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1f2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D4AF37, #B8941F);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #F4E4A6, #D4AF37);
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #F4E4A6;
 }

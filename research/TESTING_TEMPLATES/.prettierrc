@@ -1,0 +1,72 @@
+/**
+ * Prettier Configuration Template
+ * 
+ * Copy to: .prettierrc or .prettierrc.js or prettier.config.js
+ * 
+ * Features:
+ * - Consistent code formatting
+ * - Integration with ESLint
+ * - Support for multiple file types
+ */
+
+// ==========================================
+// JSON Format (.prettierrc)
+// ==========================================
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 100,
+  "useTabs": false,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "quoteProps": "as-needed",
+  "jsxSingleQuote": false,
+  "bracketSameLine": false
+}
+
+// ==========================================
+// JavaScript Format (prettier.config.js)
+// ==========================================
+/*
+module.exports = {
+  semi: true,
+  singleQuote: true,
+  tabWidth: 2,
+  trailingComma: 'es5',
+  printWidth: 100,
+  useTabs: false,
+  bracketSpacing: true,
+  arrowParens: 'always',
+  endOfLine: 'lf',
+  quoteProps: 'as-needed',
+  jsxSingleQuote: false,
+  bracketSameLine: false,
+};
+*/
+
+// ==========================================
+// TypeScript Format (prettier.config.ts)
+// ==========================================
+/*
+import { type Config } from 'prettier';
+
+const config: Config = {
+  semi: true,
+  singleQuote: true,
+  tabWidth: 2,
+  trailingComma: 'es5',
+  printWidth: 100,
+  useTabs: false,
+  bracketSpacing: true,
+  arrowParens: 'always',
+  endOfLine: 'lf',
+  quoteProps: 'as-needed',
+  jsxSingleQuote: false,
+  bracketSameLine: false,
+};
+
+export default config;
+*/
