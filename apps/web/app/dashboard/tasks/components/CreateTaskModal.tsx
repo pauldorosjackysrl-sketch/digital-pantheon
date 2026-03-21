@@ -23,12 +23,39 @@ export interface CreateTaskData {
 }
 
 const divineAgents = [
-  { id: 'zeus', name: 'ZEUS', title: 'King of Olympus', icon: '⚡', color: '#D4AF37' },
-  { id: 'aphrodite', name: 'APHRODITE', title: 'Goddess of Beauty', icon: '🌸', color: '#FFB6C1' },
-  { id: 'apollo', name: 'APOLLO', title: 'God of Code', icon: '☀️', color: '#FFA500' },
-  { id: 'hermes', name: 'HERMES', title: 'Messenger of the Gods', icon: '📡', color: '#87CEEB' },
-  { id: 'athena', name: 'ATHENA', title: 'Goddess of Wisdom', icon: '🛡️', color: '#A09080' },
-  { id: 'hephaestus', name: 'HEPHAESTUS', title: 'God of the Forge', icon: '🔨', color: '#CD5C5C' },
+  // Olympian Council (Tier 2)
+  { id: 'zeus', name: 'ZEUS', title: 'Coding Orchestrator', icon: '⚡', color: '#D4AF37', tier: 'Olympian' },
+  { id: 'athena', name: 'ATHENA', title: 'Security & Strategy', icon: '🛡️', color: '#A09080', tier: 'Olympian' },
+  { id: 'hephaestus', name: 'HEPHAESTUS', title: 'Infrastructure & DevOps', icon: '🔨', color: '#CD5C5C', tier: 'Olympian' },
+  { id: 'hermes', name: 'HERMES', title: 'Research & Intelligence', icon: '📡', color: '#87CEEB', tier: 'Olympian' },
+  { id: 'thoth', name: 'THOTH', title: 'Documentation & Synthesis', icon: '📚', color: '#DDA0DD', tier: 'Olympian' },
+  { id: 'aphrodite', name: 'APHRODITE', title: 'Design & UX', icon: '🌸', color: '#FFB6C1', tier: 'Olympian' },
+  
+  // Specialist Division (Tier 3)
+  { id: 'talos', name: 'TALOS', title: 'Quality & Certification', icon: '🛡️', color: '#B8860B', tier: 'Specialist' },
+  { id: 'argus', name: 'ARGUS', title: 'Monitoring & Observability', icon: '👁️', color: '#4169E1', tier: 'Specialist' },
+  { id: 'daedalus', name: 'DAEDALUS', title: 'Engineering & Architecture', icon: '🔧', color: '#708090', tier: 'Specialist' },
+  { id: 'prometheus', name: 'PROMETHEUS', title: 'Planning & Prediction', icon: '🔥', color: '#FF4500', tier: 'Specialist' },
+  { id: 'heimdall', name: 'HEIMDALL', title: 'Gateway & Access', icon: '🌈', color: '#FFD700', tier: 'Specialist' },
+  { id: 'helios', name: 'HELIOS', title: 'Visibility & Analytics', icon: '☀️', color: '#FFA500', tier: 'Specialist' },
+  { id: 'heracles', name: 'HERACLES', title: 'Heavy Lifting', icon: '💪', color: '#8B4513', tier: 'Specialist' },
+  { id: 'minerva', name: 'MINERVA', title: 'Strategic Analysis', icon: '🦉', color: '#4B0082', tier: 'Specialist' },
+  { id: 'vulcan', name: 'VULCAN', title: 'Refactoring & Modernization', icon: '🔥', color: '#DC143C', tier: 'Specialist' },
+  { id: 'fortuna', name: 'FORTUNA', title: 'Risk & Probability', icon: '🎲', color: '#32CD32', tier: 'Specialist' },
+  { id: 'plutus', name: 'PLUTUS', title: 'Cost & Resources', icon: '💰', color: '#228B22', tier: 'Specialist' },
+  
+  // Atmosphere Division (Tier 4)
+  { id: 'aura', name: 'AURA', title: 'Environment & Context', icon: '💨', color: '#87CEFA', tier: 'Atmosphere' },
+  { id: 'dante', name: 'DANTE', title: 'Navigation & Flow', icon: '🧭', color: '#D2691E', tier: 'Atmosphere' },
+  
+  // CLI Harness (Tier 5)
+  { id: 'odin', name: 'ODIN', title: 'Claude CLI - Careful Review', icon: '👁️', color: '#4B0082', tier: 'CLI' },
+  { id: 'loki', name: 'LOKI', title: 'Codex CLI - Quick Scripts', icon: '🎭', color: '#32CD32', tier: 'CLI' },
+  { id: 'ra', name: 'RA', title: 'Kimi CLI - Complex Refactoring', icon: '☀️', color: '#FFD700', tier: 'CLI' },
+  { id: 'thor', name: 'THOR', title: 'Kimi Heavy Tasks', icon: '🔨', color: '#4169E1', tier: 'CLI' },
+  
+  // Fleet Commander
+  { id: 'kronos', name: 'KRONOS', title: 'Fleet Commander (You)', icon: '⏳', color: '#D4AF37', tier: 'Command' },
 ];
 
 const priorityOptions = [
@@ -130,8 +157,76 @@ export function CreateTaskModal({ isOpen, onClose, onSubmit, loading }: CreateTa
                 >
                   <SelectValue placeholder="Choose deity..." />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1A1A24] border-[#D4AF37]/30">
-                  {divineAgents.map((agent) => (
+                <SelectContent className="bg-[#1A1A24] border-[#D4AF37]/30 max-h-[300px]">
+                  {/* Group by tier */}
+                  <div className="px-2 py-1.5 text-xs font-medium text-[#D4AF37] bg-[#D4AF37]/10">
+                    ⚡ Command
+                  </div>
+                  {divineAgents.filter(a => a.tier === 'Command').map((agent) => (
+                    <SelectItem 
+                      key={agent.id} 
+                      value={agent.id}
+                      className="text-[#F8F6F0] focus:bg-[#D4AF37]/20 focus:text-[#F8F6F0]"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>{agent.icon}</span>
+                        <span>{agent.name}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                  
+                  <div className="px-2 py-1.5 text-xs font-medium text-[#D4AF37] bg-[#D4AF37]/10 mt-1">
+                    🔱 Olympian Council
+                  </div>
+                  {divineAgents.filter(a => a.tier === 'Olympian').map((agent) => (
+                    <SelectItem 
+                      key={agent.id} 
+                      value={agent.id}
+                      className="text-[#F8F6F0] focus:bg-[#D4AF37]/20 focus:text-[#F8F6F0]"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>{agent.icon}</span>
+                        <span>{agent.name}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                  
+                  <div className="px-2 py-1.5 text-xs font-medium text-[#87CEEB] bg-[#87CEEB]/10 mt-1">
+                    ⚔️ Specialists
+                  </div>
+                  {divineAgents.filter(a => a.tier === 'Specialist').map((agent) => (
+                    <SelectItem 
+                      key={agent.id} 
+                      value={agent.id}
+                      className="text-[#F8F6F0] focus:bg-[#D4AF37]/20 focus:text-[#F8F6F0]"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>{agent.icon}</span>
+                        <span>{agent.name}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                  
+                  <div className="px-2 py-1.5 text-xs font-medium text-[#98FB98] bg-[#98FB98]/10 mt-1">
+                    🖥️ CLI Harness
+                  </div>
+                  {divineAgents.filter(a => a.tier === 'CLI').map((agent) => (
+                    <SelectItem 
+                      key={agent.id} 
+                      value={agent.id}
+                      className="text-[#F8F6F0] focus:bg-[#D4AF37]/20 focus:text-[#F8F6F0]"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>{agent.icon}</span>
+                        <span>{agent.name}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                  
+                  <div className="px-2 py-1.5 text-xs font-medium text-[#DDA0DD] bg-[#DDA0DD]/10 mt-1">
+                    🌬️ Atmosphere
+                  </div>
+                  {divineAgents.filter(a => a.tier === 'Atmosphere').map((agent) => (
                     <SelectItem 
                       key={agent.id} 
                       value={agent.id}

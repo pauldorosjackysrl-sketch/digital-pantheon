@@ -6,11 +6,39 @@ import { OpenClawTask } from '@/types/openclaw';
 import { OfferingModal } from '@/components/OfferingModal';
 
 const taskTypes: Record<string, string> = {
-  hermes: 'Integration Task',
-  aphrodite: 'Design Task',
+  // Command
+  kronos: 'Fleet Command',
+  
+  // Olympian Council
+  zeus: 'Coding Orchestration',
   athena: 'Security Audit',
   hephaestus: 'Infrastructure',
-  zeus: 'Orchestration',
+  hermes: 'Research',
+  thoth: 'Documentation',
+  aphrodite: 'Design Task',
+  
+  // Specialists
+  talos: 'Quality Assurance',
+  argus: 'Monitoring',
+  daedalus: 'Architecture',
+  prometheus: 'Planning',
+  heimdall: 'Gateway Security',
+  helios: 'Analytics',
+  heracles: 'Heavy Processing',
+  minerva: 'Strategic Analysis',
+  vulcan: 'Refactoring',
+  fortuna: 'Risk Analysis',
+  plutus: 'Cost Optimization',
+  
+  // CLI
+  odin: 'Code Review (Claude)',
+  loki: 'Quick Scripts (Codex)',
+  ra: 'Complex Refactor (Kimi)',
+  thor: 'Heavy Tasks (Kimi)',
+  
+  // Atmosphere
+  aura: 'Environment Setup',
+  dante: 'Workflow Optimization',
 };
 
 const statusConfig: Record<OpenClawTask['status'], { label: string; className: string }> = {
