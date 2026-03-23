@@ -87,6 +87,23 @@ export function DialogContent({ children, className = '' }: DialogContentProps) 
   );
 }
 
+interface DialogTriggerProps {
+  children: React.ReactNode;
+  asChild?: boolean;
+}
+
+export function DialogTrigger({ children, asChild }: DialogTriggerProps) {
+  if (asChild && React.isValidElement(children)) {
+    return React.cloneElement(children as React.ReactElement, {
+      onClick: (e: React.MouseEvent) => {
+        e.stopPropagation();
+        (children as React.ReactElement).props.onClick?.(e);
+      },
+    });
+  }
+  return <>{children}</>;
+}
+
 interface DialogHeaderProps {
   children: React.ReactNode;
 }
