@@ -265,6 +265,69 @@
   outline-offset: 2px;
 }
 
+/* Active Nav Item - Gold accent styling */
+.active-nav-item {
+  background: rgba(26, 31, 46, 0.95);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 
+    0 0 20px rgba(212, 175, 55, 0.2),
+    inset 0 0 30px rgba(212, 175, 55, 0.08),
+    inset 3px 0 0 0 #D4AF37;
+}
+
+.active-nav-item:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.3),
+    inset 0 0 40px rgba(212, 175, 55, 0.12),
+    inset 3px 0 0 0 #D4AF37;
+}
+
+/* Featured Nav Item - Pantheon showcase special styling */
+.featured-nav-item {
+  position: relative;
+}
+
+.featured-nav-item::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.4) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(212, 175, 55, 0.4) 100%
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.featured-nav-item:hover::before {
+  opacity: 1;
+}
+
+.featured-nav-item.active-nav-item::before {
+  opacity: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.8) 0%,
+    rgba(212, 175, 55, 0.3) 30%,
+    rgba(212, 175, 55, 0.3) 70%,
+    rgba(212, 175, 55, 0.8) 100%
+  );
+}
+
 /* 2. Card Entrance Animation */
 @keyframes card-ascend {
   0% {

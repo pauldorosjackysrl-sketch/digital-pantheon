@@ -40,6 +40,7 @@ export interface CreateTaskRequest {
   description: string;
   assignee: string;
   priority: 'urgent' | 'high' | 'medium' | 'low';
+  project?: string;
 }
 
 export interface CreateTaskResponse {

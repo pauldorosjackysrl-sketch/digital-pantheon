@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useOpenClawRealtime } from '@/hooks/useOpenClaw';
-import { OpenClawTask } from '@/types/openclaw';
+import { useTasks } from '@/hooks/useTasks';
+import { Task, Subtask } from '@/types/tasks';
 import { OfferingModal } from '@/components/OfferingModal';
 
 const taskTypes: Record<string, string> = {
@@ -16,6 +16,7 @@ const taskTypes: Record<string, string> = {
   hermes: 'Research',
   thoth: 'Documentation',
   aphrodite: 'Design Task',
+  apollo: 'Implementation',
   
   // Specialists
   talos: 'Quality Assurance',
@@ -39,86 +40,63 @@ const taskTypes: Record<string, string> = {
   // Atmosphere
   aura: 'Environment Setup',
   dante: 'Workflow Optimization',
+  
+  // Default
+  user: 'User Task',
 };
 
-const statusConfig: Record<OpenClawTask['status'], { label: string; className: string }> = {
+const statusConfig: Record<Task['status'], { label: string; className: string }> = {
   inbox: {
-    label: 'Queued',
+    label: 'Backlog',
     className: 'border-stone-400/30 bg-stone-500/10 text-stone-200',
   },
   assigned: {
-    label: 'Assigned',
-    className: 'border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#F0D77A]',
+    label: 'In Progress',
+    className: 'border-orange-400/30 bg-orange-500/10 text-orange-200',
   },
   in_progress: {
     label: 'In Progress',
     className: 'border-orange-400/30 bg-orange-500/10 text-orange-200',
   },
   testing: {
-    label: 'Testing',
-    className: 'border-violet-400/30 bg-violet-500/10 text-violet-200',
+    label: 'Review',
+    className: 'border-amber-400/30 bg-amber-500/10 text-amber-200',
   },
   review: {
     label: 'Review',
     className: 'border-amber-400/30 bg-amber-500/10 text-amber-200',
   },
   done: {
-    label: 'Completed',
+    label: 'Done',
     className: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200',
   },
 };
 
-function getSessionKey(task: OpenClawTask): string {
-  const metadata = task.metadata ?? {};
-  const sessionKey = metadata.sessionKey;
-  return typeof sessionKey === 'string' ? sessionKey : '';
-}
-
-function extractAgentName(value: string): string {
-  if (!value) return 'agent';
-
-  const sessionMatch = /g-agent-([a-z]+)(?:-subagent)?/i.exec(value);
-  if (sessionMatch) {
-    return sessionMatch[1].toLowerCase();
-  }
-
-  const cleaned = value
-    .replace(/^webchat:/i, '')
-    .replace(/^g-agent-/i, '')
-    .replace(/-subagent.*$/i, '')
-    .replace(/^agent[_-]?/i, '')
-    .trim();
-
-  const agentMatch = /^[a-z]+/i.exec(cleaned);
-  return agentMatch ? agentMatch[0].toLowerCase() : cleaned.toLowerCase();
-}
-
-function resolveAgentId(task: OpenClawTask): string {
-  return extractAgentName(getSessionKey(task) || task.assignee || task.title || '');
-}
-
-function formatAgentName(task: OpenClawTask): string {
-  const name = resolveAgentId(task);
-  return name
+function formatAgentName(assignee: string): string {
+  if (!assignee) return 'Unassigned';
+  return assignee
     .split(/[-_]/)
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
 }
 
-function getTaskType(task: OpenClawTask): string {
-  return taskTypes[resolveAgentId(task)] || 'General Task';
+function getTaskType(assignee: string): string {
+  return taskTypes[assignee?.toLowerCase()] || 'General Task';
 }
 
-function getAgentEmoji(task: OpenClawTask): string {
-  const name = resolveAgentId(task);
+function getAgentEmoji(assignee: string): string {
   const emojis: Record<string, string> = {
     hermes: '📚',
     aphrodite: '🎨',
     athena: '🛡️',
     hephaestus: '🔨',
     zeus: '⚡',
+    kronos: '⏳',
+    thoth: '📚',
+    apollo: '☀️',
+    user: '👤',
   };
-  return emojis[name] || '🤖';
+  return emojis[assignee?.toLowerCase()] || '🤖';
 }
 
 function formatDate(dateStr: string | undefined): string {
@@ -142,51 +120,37 @@ function formatDate(dateStr: string | undefined): string {
   });
 }
 
-function formatRuntime(task: OpenClawTask): string {
+function formatRuntime(task: Task): string {
   const start = new Date(task.createdAt).getTime();
   if (Number.isNaN(start)) return 'Runtime unavailable';
 
   const endSource = task.status === 'done'
     ? task.completedAt || task.updatedAt || task.createdAt
     : task.updatedAt || new Date().toISOString();
-  const end = new Date(endSource).getTime();
+  const end = new Date(endSource || new Date()).getTime();
   const elapsedMs = Math.max(end - start, 0);
   const totalMinutes = Math.floor(elapsedMs / 60000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
 
-  if (hours > 0) return `${hours}h ${minutes}m runtime`;
-  if (totalMinutes > 0) return `${totalMinutes}m runtime`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  if (totalMinutes > 0) return `${totalMinutes}m`;
   const seconds = Math.max(Math.floor(elapsedMs / 1000), 0);
-  return `${seconds}s runtime`;
+  return `${seconds}s`;
 }
 
-function getCleanTaskTitle(task: OpenClawTask): string {
-  return `${formatAgentName(task)}: ${getTaskType(task)}`;
-}
-
-function getTaskSubtitle(task: OpenClawTask): string {
-  const parts = [formatRuntime(task), statusConfig[task.status].label];
-  if (task.updatedAt) {
-    parts.push(`Updated ${formatDate(task.updatedAt)}`);
-  }
-  return parts.join(' • ');
-}
+// Greek-themed columns representing stages of divine labor (simplified to 4)
+const columns = [
+  { id: 'backlog', title: 'Backlog', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes' },
+  { id: 'in_progress', title: 'In Progress', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus' },
+  { id: 'review', title: 'Review', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena' },
+  { id: 'done', title: 'Done', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Apollo' },
+] as const;
 
 export default function TasksPage() {
-  const { tasks, loading, error, wsConnected, lastUpdate, refresh, spawnAgent } = useOpenClawRealtime(10000);
+  const { tasks, subtasks, loading, error, createTask, refresh } = useTasks(10000);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Greek-themed columns representing stages of divine labor
-  const columns = [
-    { id: 'inbox', title: 'Offerings', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes' },
-    { id: 'assigned', title: 'Blessed', subtitle: 'Divine Assignment', color: 'border-[#D4AF37]', icon: '⚡', divine: 'Zeus' },
-    { id: 'in_progress', title: 'Forging', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus' },
-    { id: 'testing', title: 'Trials', subtitle: 'Labors of Hercules', color: 'border-purple-500', icon: '🦁', divine: 'Hera' },
-    { id: 'review', title: 'Judgment', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena' },
-    { id: 'done', title: 'Ascended', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Apollo' },
-  ] as const;
 
   const getPriorityDivineMark = (priority: string) => {
     switch (priority) {
@@ -197,18 +161,38 @@ export default function TasksPage() {
     }
   };
 
-  const getColumnTasks = (columnId: string): OpenClawTask[] => {
-    return tasks.filter(task => task.status === columnId);
+  const getColumnTasks = (columnId: string): Task[] => {
+    const statusMap: Record<string, Task['status'][]> = {
+      backlog: ['inbox'],
+      in_progress: ['assigned', 'in_progress'],
+      review: ['testing', 'review'],
+      done: ['done'],
+    };
+    const statuses = statusMap[columnId] || [];
+    return tasks.filter(task => statuses.includes(task.status));
   };
 
   const handleNewTask = async (agentId: string, prompt: string) => {
     setIsSubmitting(true);
     try {
-      await spawnAgent(agentId, prompt);
-      setIsModalOpen(false);
-      // Show success message or toast here
-    } catch {
-      alert('⚡ The gods are displeased. Check the console for divine wisdom.');
+      const result = await createTask({
+        title: prompt.slice(0, 100) + (prompt.length > 100 ? '...' : ''),
+        description: prompt,
+        assignee: agentId,
+        priority: 'medium',
+      });
+
+      if (result.success) {
+        setIsModalOpen(false);
+        // If Zeus was assigned, the backend will auto-orchestrate
+        if (agentId.toLowerCase() === 'zeus') {
+          console.log('⚡ Zeus is analyzing and orchestrating subtasks...');
+        }
+      } else {
+        alert(result.message || 'Failed to create task');
+      }
+    } catch (err) {
+      alert('Error creating task: ' + (err instanceof Error ? err.message : 'Unknown error'));
     } finally {
       setIsSubmitting(false);
     }
@@ -230,6 +214,23 @@ export default function TasksPage() {
     );
   }
 
+  if (error) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center">
+          <div className="text-4xl mb-4">⚠️</div>
+          <p className="text-red-400">{error}</p>
+          <button 
+            onClick={refresh}
+            className="mt-4 px-4 py-2 bg-[#D4AF37] text-[#0D1117] rounded"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-full flex flex-col">
       {/* Header - Temple Style */}
@@ -246,11 +247,11 @@ export default function TasksPage() {
               📜 SCROLLS OF LABOR
             </h1>
             <p className="text-[#A09080] text-sm mt-1 tracking-wide">
-              {wsConnected ? '🌟 Divine Connection Established' : '⏳ Seeking the Oracle'} 
+              🌟 Supabase Connected
               <span className="mx-2">•</span>
               {tasks.length} Sacred Tasks
               <span className="mx-2">•</span>
-              {lastUpdate ? ` Last Prophecy: ${lastUpdate.toLocaleTimeString()}` : ' Consulting...'}
+              Auto-orchestration Active
             </p>
           </div>
         </div>
@@ -260,7 +261,7 @@ export default function TasksPage() {
             onClick={refresh}
             disabled={loading}
             className="p-3 rounded-full bg-[rgba(212,175,55,0.1)] border border-[rgba(212,175,55,0.3)] text-[#D4AF37] hover:bg-[rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all disabled:opacity-50"
-            title="Seek New Prophecies"
+            title="Refresh Tasks"
           >
             {loading ? '⏳' : '🔄'}
           </button>
@@ -327,6 +328,8 @@ export default function TasksPage() {
               {getColumnTasks(column.id).map((task, index) => {
                 const priority = getPriorityDivineMark(task.priority);
                 const status = statusConfig[task.status];
+                const taskSubtasks = subtasks[task.id] || [];
+                
                 return (
                   <div
                     key={task.id}
@@ -341,10 +344,9 @@ export default function TasksPage() {
                     <div className="flex items-start justify-between mb-3 pr-4">
                       <div className="min-w-0">
                         <h3 className="font-semibold text-[#F5F1E8] group-hover:text-[#D4AF37] transition-colors leading-tight">
-                          {getCleanTaskTitle(task)}
-                        </h3>
-                        <p className="mt-1 text-[11px] text-[#A09080] leading-relaxed">
-                          {getTaskSubtitle(task)}
+                          {task.title}
+                        </h3>                        <p className="mt-1 text-[11px] text-[#A09080] leading-relaxed">
+                          {formatAgentName(task.assignee)} • {formatRuntime(task)} • {status.label}
                         </p>
                       </div>
                     </div>
@@ -354,12 +356,25 @@ export default function TasksPage() {
                         {task.description}
                       </p>
                     )}
+
+                    {/* Subtasks indicator */}
+                    {taskSubtasks.length > 0 && (
+                      <div className="mb-3 p-2 bg-[rgba(212,175,55,0.05)] rounded border border-[rgba(212,175,55,0.1)]">
+                        <p className="text-[10px] text-[#B8941F] mb-1">⚡ {taskSubtasks.length} Subtask{taskSubtasks.length > 1 ? 's' : ''}</p>
+                        {taskSubtasks.map(st => (
+                          <div key={st.id} className="flex items-center gap-2 text-[10px] text-[#8B7355]">
+                            <span>{st.status === 'in_progress' ? '⏳' : st.status === 'completed' ? '✅' : '⭕'}</span>
+                            <span className="truncate">{st.title}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     
                     {/* Divine Assignment */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-[#D4AF37] bg-[rgba(212,175,55,0.1)] px-2 py-1 rounded-full border border-[rgba(212,175,55,0.2)]">
-                          {getAgentEmoji(task)} {formatAgentName(task)}
+                          {getAgentEmoji(task.assignee)} {formatAgentName(task.assignee)}
                         </span>
                         <span className={`text-[10px] uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${status.className}`}>
                           {status.label}
@@ -399,6 +414,7 @@ export default function TasksPage() {
           </div>
         ))}
       </div>
+
       {/* Offering Modal */}
       <OfferingModal
         isOpen={isModalOpen}
