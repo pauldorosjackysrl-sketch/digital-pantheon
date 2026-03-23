@@ -11,11 +11,13 @@ export type Database = {
           title: string;
           description: string | null;
           status: string;
-          priority: string;
-          agent_id: string | null;
+          priority: 'low' | 'medium' | 'high' | 'critical';
+          assignee: string | null;
+          created_by: string | null;
           due_date: string | null;
           completed_at: string | null;
           parent_task_id: string | null;
+          project: string | null;
           metadata: Record<string, any> | null;
         };
         Insert: {
@@ -24,11 +26,13 @@ export type Database = {
           title: string;
           description?: string | null;
           status?: string;
-          priority?: string;
-          agent_id?: string | null;
+          priority?: 'low' | 'medium' | 'high' | 'critical';
+          assignee?: string | null;
+          created_by?: string | null;
           due_date?: string | null;
           completed_at?: string | null;
           parent_task_id?: string | null;
+          project?: string | null;
           metadata?: Record<string, any> | null;
         };
         Update: {
@@ -37,11 +41,13 @@ export type Database = {
           title?: string;
           description?: string | null;
           status?: string;
-          priority?: string;
-          agent_id?: string | null;
+          priority?: 'low' | 'medium' | 'high' | 'critical';
+          assignee?: string | null;
+          created_by?: string | null;
           due_date?: string | null;
           completed_at?: string | null;
           parent_task_id?: string | null;
+          project?: string | null;
           metadata?: Record<string, any> | null;
         };
       };
