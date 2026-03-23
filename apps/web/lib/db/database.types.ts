@@ -1,9 +1,59 @@
-// Generated types for Supabase Pantheon database
-// Based on migrations: 003_task_system_enhanced.sql
+// Minimal Database types for Supabase
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
-export type Database = {
+export interface Database {
   public: {
     Tables: {
+      tasks: {
+        Row: {
+          id: string;
+          project_id: string | null;
+          title: string;
+          description: string | null;
+          status: string;
+          assignee: string | null;
+          priority: string;
+          created_by: string;
+          created_at: string;
+          updated_at: string;
+          due_date: string | null;
+          estimated_hours: number | null;
+          parent_task_id: string | null;
+          metadata: Json;
+        };
+        Insert: {
+          id?: string;
+          project_id?: string | null;
+          title: string;
+          description?: string | null;
+          status?: string;
+          assignee?: string | null;
+          priority?: string;
+          created_by?: string;
+          created_at?: string;
+          updated_at?: string;
+          due_date?: string | null;
+          estimated_hours?: number | null;
+          parent_task_id?: string | null;
+          metadata?: Json;
+        };
+        Update: {
+          id?: string;
+          project_id?: string | null;
+          title?: string;
+          description?: string | null;
+          status?: string;
+          assignee?: string | null;
+          priority?: string;
+          created_by?: string;
+          created_at?: string;
+          updated_at?: string;
+          due_date?: string | null;
+          estimated_hours?: number | null;
+          parent_task_id?: string | null;
+          metadata?: Json;
+        };
+      };
       agents: {
         Row: {
           id: string;
@@ -11,7 +61,7 @@ export type Database = {
           emoji: string;
           role: string;
           capabilities: string[];
-          status: 'active' | 'busy' | 'offline';
+          status: string;
           current_task_id: string | null;
           created_at: string;
           updated_at: string;
@@ -22,7 +72,7 @@ export type Database = {
           emoji?: string;
           role: string;
           capabilities?: string[];
-          status?: 'active' | 'busy' | 'offline';
+          status?: string;
           current_task_id?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -33,7 +83,7 @@ export type Database = {
           emoji?: string;
           role?: string;
           capabilities?: string[];
-          status?: 'active' | 'busy' | 'offline';
+          status?: string;
           current_task_id?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -44,8 +94,8 @@ export type Database = {
           id: string;
           name: string;
           description: string | null;
-          status: 'active' | 'archived';
-          metadata: Record<string, any>;
+          status: string;
+          metadata: Json;
           created_at: string;
           updated_at: string;
         };
@@ -53,8 +103,8 @@ export type Database = {
           id?: string;
           name: string;
           description?: string | null;
-          status?: 'active' | 'archived';
-          metadata?: Record<string, any>;
+          status?: string;
+          metadata?: Json;
           created_at?: string;
           updated_at?: string;
         };
@@ -62,60 +112,10 @@ export type Database = {
           id?: string;
           name?: string;
           description?: string | null;
-          status?: 'active' | 'archived';
-          metadata?: Record<string, any>;
+          status?: string;
+          metadata?: Json;
           created_at?: string;
           updated_at?: string;
-        };
-      };
-      tasks: {
-        Row: {
-          id: string;
-          project_id: string | null;
-          title: string;
-          description: string | null;
-          status: 'backlog' | 'todo' | 'in_progress' | 'review' | 'done';
-          assignee: string | null;
-          priority: 'low' | 'medium' | 'high' | 'critical';
-          created_by: string;
-          created_at: string;
-          updated_at: string;
-          due_date: string | null;
-          estimated_hours: number | null;
-          parent_task_id: string | null;
-          metadata: Record<string, any>;
-        };
-        Insert: {
-          id?: string;
-          project_id?: string | null;
-          title: string;
-          description?: string | null;
-          status?: 'backlog' | 'todo' | 'in_progress' | 'review' | 'done';
-          assignee?: string | null;
-          priority?: 'low' | 'medium' | 'high' | 'critical';
-          created_by?: string;
-          created_at?: string;
-          updated_at?: string;
-          due_date?: string | null;
-          estimated_hours?: number | null;
-          parent_task_id?: string | null;
-          metadata?: Record<string, any>;
-        };
-        Update: {
-          id?: string;
-          project_id?: string | null;
-          title?: string;
-          description?: string | null;
-          status?: 'backlog' | 'todo' | 'in_progress' | 'review' | 'done';
-          assignee?: string | null;
-          priority?: 'low' | 'medium' | 'high' | 'critical';
-          created_by?: string;
-          created_at?: string;
-          updated_at?: string;
-          due_date?: string | null;
-          estimated_hours?: number | null;
-          parent_task_id?: string | null;
-          metadata?: Record<string, any>;
         };
       };
       task_activities: {
@@ -123,27 +123,27 @@ export type Database = {
           id: string;
           task_id: string;
           agent_id: string | null;
-          action: 'created' | 'updated' | 'commented' | 'status_changed' | 'assigned' | 'completed';
+          action: string;
           message: string;
-          metadata: Record<string, any>;
+          metadata: Json;
           timestamp: string;
         };
         Insert: {
           id?: string;
           task_id: string;
           agent_id?: string | null;
-          action: 'created' | 'updated' | 'commented' | 'status_changed' | 'assigned' | 'completed';
+          action: string;
           message: string;
-          metadata?: Record<string, any>;
+          metadata?: Json;
           timestamp?: string;
         };
         Update: {
           id?: string;
           task_id?: string;
           agent_id?: string | null;
-          action?: 'created' | 'updated' | 'commented' | 'status_changed' | 'assigned' | 'completed';
+          action?: string;
           message?: string;
-          metadata?: Record<string, any>;
+          metadata?: Json;
           timestamp?: string;
         };
       };
@@ -158,4 +158,4 @@ export type Database = {
       [_ in never]: never;
     };
   };
-};
+}
