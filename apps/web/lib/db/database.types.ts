@@ -1,7 +1,7 @@
 // Minimal Database types for Supabase
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       tasks: {

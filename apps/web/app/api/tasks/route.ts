@@ -285,7 +285,8 @@ async function analyzeAndOrchestrate(
 
       // Try to spawn the agent
       try {
-        const promptText = 'Subtask for "' + title + '": ' + description + '\n\nFocus area: ' + config.description + ' (keyword: ' + keyword + ')';
+        const projectContext = project ? `You are working on: ${project}\n\n` : '';
+        const promptText = projectContext + 'Subtask for "' + title + '": ' + description + '\n\nFocus area: ' + config.description + ' (keyword: ' + keyword + ')';
         const spawnResult = await spawnAgent(config.agent, promptText);
         
         if (spawnResult.success && subtask) {
@@ -442,6 +443,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         priority: dbPriority as 'low' | 'medium' | 'high' | 'critical',
         status: dbStatus as 'backlog' | 'todo' | 'in_progress' | 'review' | 'done',
         created_by: 'user',
+        metadata: { project: body.project || null },
       })
       .select()
       .single();
@@ -472,6 +474,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         body.title,
         body.description || '',
         dbPriority,
+        body.project || null,
         supabase
       );
       

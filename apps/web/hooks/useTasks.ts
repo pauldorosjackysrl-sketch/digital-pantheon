@@ -13,6 +13,7 @@ interface UseTasksReturn {
     description: string;
     assignee: string;
     priority: 'urgent' | 'high' | 'medium' | 'low';
+    project?: string;
   }) => Promise<{ success: boolean; task?: Task; message?: string }>;
   updateTask: (id: string, updates: Partial<Task>) => Promise<boolean>;
   deleteTask: (id: string) => Promise<boolean>;
@@ -63,6 +64,7 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
     description: string;
     assignee: string;
     priority: 'urgent' | 'high' | 'medium' | 'low';
+    project?: string;
   }) => {
     try {
       const response = await fetch('/api/tasks', {

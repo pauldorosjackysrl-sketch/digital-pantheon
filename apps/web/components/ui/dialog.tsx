@@ -92,15 +92,7 @@ interface DialogTriggerProps {
   asChild?: boolean;
 }
 
-export function DialogTrigger({ children, asChild }: DialogTriggerProps) {
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement, {
-      onClick: (e: React.MouseEvent) => {
-        e.stopPropagation();
-        (children as React.ReactElement).props.onClick?.(e);
-      },
-    });
-  }
+export function DialogTrigger({ children }: DialogTriggerProps) {
   return <>{children}</>;
 }
 

@@ -6,10 +6,17 @@ import { OpenClawAgent } from '@/types/openclaw';
 interface OfferingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (agentId: string, prompt: string) => void;
+  onSubmit: (agentId: string, prompt: string, project: string | null) => void;
   agents: OpenClawAgent[];
   loading?: boolean;
 }
+
+// Available projects from /data/repos/
+const availableProjects = [
+  { path: '/data/repos/pantheon/', label: 'Pantheon (This Project)' },
+  { path: '/data/repos/factory-repos/', label: 'Factory Repos' },
+  { path: '/data/repos/projects/', label: 'Projects' },
+];
 
 const divineAgents = [
   // Command
@@ -350,6 +357,7 @@ function AgentCard({ agent, index, onSelect }: AgentCardProps) {
 export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: OfferingModalProps) {
   const [selectedAgent, setSelectedAgent] = useState<string>('');
   const [prompt, setPrompt] = useState('');
+  const [selectedProject, setSelectedProject] = useState<string | null>('/data/repos/pantheon/');
   const [step, setStep] = useState<1 | 2>(1);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -358,6 +366,7 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
       setStep(1);
       setSelectedAgent('');
       setPrompt('');
+      setSelectedProject('/data/repos/pantheon/');
       setIsAnimating(true);
       const timer = setTimeout(() => setIsAnimating(false), 500);
       return () => clearTimeout(timer);
@@ -371,7 +380,7 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
 
   const handleSubmit = () => {
     if (selectedAgent && prompt.trim()) {
-      onSubmit(selectedAgent, prompt.trim());
+      onSubmit(selectedAgent, prompt.trim(), selectedProject);
     }
   };
 
@@ -595,6 +604,28 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
                   >
                     Change Deity
                   </button>
+                </div>
+
+                {/* Project Selector */}
+                <div className="space-y-2">
+                  <label className="block text-sm text-[#B8941F] divine-heading tracking-wider">
+                    Project Context
+                  </label>
+                  <select
+                    value={selectedProject || ''}
+                    onChange={(e) => setSelectedProject(e.target.value || null)}
+                    className="w-full p-3 rounded-lg bg-[rgba(13,17,23,0.8)] border border-[rgba(212,175,55,0.2)] text-[#E8E4DC] focus:border-[rgba(212,175,55,0.5)] focus:outline-none transition-all"
+                  >
+                    <option value="">No specific project</option>
+                    {availableProjects.map((proj) => (
+                      <option key={proj.path} value={proj.path}>
+                        {proj.label}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[10px] text-[#8B7355]">
+                    Select the project directory where the agent should work
+                  </p>
                 </div>
 
                 {/* Prompt Input */}

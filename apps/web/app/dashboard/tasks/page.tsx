@@ -172,7 +172,7 @@ export default function TasksPage() {
     return tasks.filter(task => statuses.includes(task.status));
   };
 
-  const handleNewTask = async (agentId: string, prompt: string) => {
+  const handleNewTask = async (agentId: string, prompt: string, project: string | null) => {
     setIsSubmitting(true);
     try {
       const result = await createTask({
@@ -180,6 +180,7 @@ export default function TasksPage() {
         description: prompt,
         assignee: agentId,
         priority: 'medium',
+        project: project || ''
       });
 
       if (result.success) {
