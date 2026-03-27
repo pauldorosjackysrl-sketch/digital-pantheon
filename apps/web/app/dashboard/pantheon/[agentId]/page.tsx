@@ -44,7 +44,30 @@ export default function AgentProfilePage() {
       case 'Roman': return 'text-red-400 border-red-400/30 bg-red-400/10';
       case 'Norse': return 'text-cyan-400 border-cyan-400/30 bg-cyan-400/10';
       case 'Egyptian': return 'text-yellow-400 border-yellow-400/30 bg-yellow-400/10';
+      case 'Literary': return 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10';
       default: return 'text-gray-400 border-gray-400/30 bg-gray-400/10';
+    }
+  };
+
+  const getPantheonGradient = (pantheon: string) => {
+    switch (pantheon) {
+      case 'Greek': return 'from-blue-500 via-purple-500 to-blue-500';
+      case 'Roman': return 'from-red-500 via-orange-500 to-red-500';
+      case 'Norse': return 'from-cyan-500 via-blue-500 to-cyan-500';
+      case 'Egyptian': return 'from-yellow-500 via-amber-500 to-yellow-500';
+      case 'Literary': return 'from-emerald-500 via-teal-500 to-emerald-500';
+      default: return 'from-[#D4AF37] via-[#F4E4A6] to-[#D4AF37]';
+    }
+  };
+
+  const getPantheonGlow = (pantheon: string) => {
+    switch (pantheon) {
+      case 'Greek': return 'shadow-[0_0_60px_rgba(59,130,246,0.4)]';
+      case 'Roman': return 'shadow-[0_0_60px_rgba(239,68,68,0.4)]';
+      case 'Norse': return 'shadow-[0_0_60px_rgba(6,182,212,0.4)]';
+      case 'Egyptian': return 'shadow-[0_0_60px_rgba(234,179,8,0.4)]';
+      case 'Literary': return 'shadow-[0_0_60px_rgba(16,185,129,0.4)]';
+      default: return 'shadow-[0_0_60px_rgba(212,175,55,0.4)]';
     }
   };
 
@@ -92,29 +115,68 @@ export default function AgentProfilePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Hero Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
-          {/* Avatar Section */}
+          {/* Sigil Section - Top Center */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative">
-            <div className="relative aspect-square max-w-md mx-auto lg:max-w-none">
-              {/* Glow Effect */}
-              <div className="absolute inset-0 bg-[#D4AF37]/20 rounded-full blur-3xl" />
+            className="relative flex flex-col items-center"
+          >
+            <div className="relative">
+              {/* Outer Rotating Glow Ring */}
+              <motion.div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: `conic-gradient(from 0deg, transparent, ${
+                    agent.pantheon === 'Greek' ? '#3b82f6' :
+                    agent.pantheon === 'Roman' ? '#ef4444' :
+                    agent.pantheon === 'Norse' ? '#06b6d4' :
+                    agent.pantheon === 'Egyptian' ? '#eab308' :
+                    agent.pantheon === 'Literary' ? '#10b981' : '#D4AF37'
+                  }, transparent)`,
+                  filter: 'blur(20px)',
+                }}
+                animate={{ rotate: 360 }}
+                transition={{ 
+                  duration: 8, 
+                  repeat: Infinity, 
+                  ease: "linear" 
+                }}
+              />
+
+              {/* Middle Rotating Ring */}
+              <motion.div
+                className={`absolute -inset-4 rounded-full bg-gradient-to-r ${getPantheonGradient(agent.pantheon)} opacity-30`}
+                style={{ filter: 'blur(10px)' }}
+                animate={{ rotate: -360 }}
+                transition={{ 
+                  duration: 12, 
+                  repeat: Infinity, 
+                  ease: "linear" 
+                }}
+              />
+
+              {/* Inner Static Glow */}
+              <div className={`absolute -inset-2 rounded-full ${getPantheonGlow(agent.pantheon)} blur-xl opacity-60`} />
               
-              {/* Avatar Container */}
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-[#D4AF37]/30
-                            shadow-[0_0_60px_rgba(212,175,55,0.2)]">
+              {/* Sigil Container */}
+              <div className={`
+                relative w-[200px] h-[200px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px]
+                rounded-full overflow-hidden
+                border-4 border-[#D4AF37]/50
+                ${getPantheonGlow(agent.pantheon)}
+                bg-[#0D1117]
+              `}>
                 <Image
-                  src={agent.avatar}
+                  src={agent.sigil}
                   alt={agent.name}
                   fill
                   className="object-cover"
                   priority
                 />
                 
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117] via-transparent to-transparent" />
+                {/* Subtle overlay for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117]/30 via-transparent to-transparent" />
               </div>
 
               {/* Floating Badge */}
@@ -124,7 +186,7 @@ export default function AgentProfilePage() {
                 transition={{ delay: 0.3, duration: 0.5 }}
                 className="absolute -bottom-4 left-1/2 -translate-x-1/2"
               >
-                <div className="flex items-center gap-3 px-6 py-3 bg-[#1a1f2e] border border-[#D4AF37]/30 rounded-full">
+                <div className="flex items-center gap-3 px-6 py-3 bg-[#1a1f2e] border border-[#D4AF37]/30 rounded-full shadow-lg">
                   <span className="text-2xl">{agent.emoji}</span>
                   <div className={`px-3 py-1 rounded-full border text-xs font-medium ${getPantheonColor(agent.pantheon)}`}>
                     {agent.pantheon}

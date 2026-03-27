@@ -4,6 +4,158 @@
    GREEK PANTHEON - DIVINE DESIGN SYSTEM
    ============================================ */
 
+/* MYTHIC FLEET COLOR SYSTEM */
+:root {
+  --bg-dark: #020205;
+  --bg-marble: #0a0a12;
+  --text-main: #FFF8DC;
+  --text-muted: #8B9BB4;
+  --gold-primary: #D4AF37;
+  --gold-light: #FFD700;
+  --gold-dark: #B8860B;
+  --marble-light: #1a1a24;
+  --marble-dark: #0d0d14;
+}
+
+@theme {
+  --color-gold: #D4AF37;
+  --color-gold-light: #FFD700;
+  --color-gold-dark: #B8860B;
+  --color-marble: #0a0a12;
+  --color-marble-light: #1a1a24;
+}
+
+/* ============================================
+   FONT CLASSES
+   ============================================ */
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B8860B 0%, #FFD700 25%, #FFF8DC 50%, #FFD700 75%, #B8860B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Text Glow */
+.text-glow {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Glow Effects */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+}
+
+.glow-gold-strong {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5), 0 0 60px rgba(212, 175, 55, 0.2);
+}
+
+/* Marble Card Effect */
+.marble-card {
+  background: linear-gradient(145deg, rgba(26, 26, 36, 0.9) 0%, rgba(13, 13, 20, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.marble-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 
+    0 8px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(212, 175, 55, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Column Pattern */
+.column-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(212, 175, 55, 0.05) 60px,
+      rgba(212, 175, 55, 0.05) 62px,
+      transparent 62px,
+      transparent 120px
+    );
+}
+
+/* Greek Key Border */
+.border-greek {
+  border-image: linear-gradient(90deg, transparent, #D4AF37, transparent) 1;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes lightning {
+  0%, 100% { opacity: 0; }
+  10% { opacity: 1; }
+  20% { opacity: 0; }
+  30% { opacity: 0.5; }
+  40% { opacity: 0; }
+  50% { opacity: 1; }
+  60% { opacity: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-lightning {
+  animation: lightning 5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 35s linear infinite;
+}
+
+/* ============================================
+   GREEK PANTHEON - DIVINE DESIGN SYSTEM
+   ============================================ */
+
 @theme {
   /* Core Pantheon Colors */
   --color-pantheon-gold: #D4AF37;
@@ -654,4 +806,258 @@ body {
 ::selection {
   background: rgba(212, 175, 55, 0.3);
   color: #F4E4A6;
+}
+
+/* ============================================
+   EMBLEM ANIMATION CLASSES
+   ============================================ */
+
+/* Spin Animation for Emblems */
+@keyframes anim-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes anim-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.anim-spin {
+  animation: anim-spin 60s linear infinite;
+}
+
+.anim-spin-rev {
+  animation: anim-spin-rev 45s linear infinite;
+}
+
+/* Pulse Animation */
+@keyframes anim-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.anim-pulse {
+  animation: anim-pulse 4s ease-in-out infinite;
+}
+
+/* Flicker Animation */
+@keyframes anim-flicker {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.anim-flicker {
+  animation: anim-flicker 2s ease-in-out infinite;
+}
+
+/* Float Up Animation */
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* ============================================
+   MYTHIC FLEET EMBLEM STYLES
+   ============================================ */
+
+/* Emblem Card Container */
+.emblem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.6), rgba(13, 17, 23, 0.8));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.emblem-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+}
+
+/* Avatar Container */
+.avatar-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .avatar-container {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Emblem Info */
+.emblem-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.emblem-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #F4E4A6;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.emblem-role {
+  font-size: 0.875rem;
+  color: #B8941F;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* Sigil Glow Effects */
+.sigil-glow {
+  box-shadow: 
+    0 0 20px rgba(212, 175, 55, 0.4),
+    0 0 40px rgba(212, 175, 55, 0.2),
+    0 0 60px rgba(212, 175, 55, 0.1),
+    inset 0 0 30px rgba(212, 175, 55, 0.05);
+}
+
+.sigil-glow-greek {
+  box-shadow: 
+    0 0 20px rgba(59, 130, 246, 0.5),
+    0 0 40px rgba(59, 130, 246, 0.3),
+    0 0 60px rgba(59, 130, 246, 0.2);
+}
+
+.sigil-glow-roman {
+  box-shadow: 
+    0 0 20px rgba(239, 68, 68, 0.5),
+    0 0 40px rgba(239, 68, 68, 0.3),
+    0 0 60px rgba(239, 68, 68, 0.2);
+}
+
+.sigil-glow-norse {
+  box-shadow: 
+    0 0 20px rgba(6, 182, 212, 0.5),
+    0 0 40px rgba(6, 182, 212, 0.3),
+    0 0 60px rgba(6, 182, 212, 0.2);
+}
+
+.sigil-glow-egyptian {
+  box-shadow: 
+    0 0 20px rgba(234, 179, 8, 0.5),
+    0 0 40px rgba(234, 179, 8, 0.3),
+    0 0 60px rgba(234, 179, 8, 0.2);
+}
+
+.sigil-glow-literary {
+  box-shadow: 
+    0 0 20px rgba(16, 185, 129, 0.5),
+    0 0 40px rgba(16, 185, 129, 0.3),
+    0 0 60px rgba(16, 185, 129, 0.2);
+}
+
+/* Rotating Glow Ring Animation */
+@keyframes rotate-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rotating-glow {
+  animation: rotate-glow 8s linear infinite;
+}
+
+.rotating-glow-slow {
+  animation: rotate-glow 12s linear infinite;
+}
+
+.rotating-glow-reverse {
+  animation: rotate-glow 10s linear infinite reverse;
+}
+
+/* Sigil Container Styles */
+.sigil-container {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sigil-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(212, 175, 55, 0.6) 60deg,
+    transparent 120deg,
+    transparent 240deg,
+    rgba(212, 175, 55, 0.6) 300deg,
+    transparent 360deg
+  );
+  animation: rotate-glow 8s linear infinite;
+  z-index: -1;
+}
+
+/* Pulse Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.6), 0 0 70px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.sigil-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Responsive Sigil Sizing */
+.sigil-sm {
+  width: 64px;
+  height: 64px;
+}
+
+.sigil-md {
+  width: 80px;
+  height: 80px;
+}
+
+.sigil-lg {
+  width: 120px;
+  height: 120px;
+}
+
+.sigil-xl {
+  width: 200px;
+  height: 200px;
+}
+
+.sigil-2xl {
+  width: 280px;
+  height: 280px;
+}
+
+@media (max-width: 768px) {
+  .sigil-xl {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .sigil-2xl {
+    width: 200px;
+    height: 200px;
+  }
 }

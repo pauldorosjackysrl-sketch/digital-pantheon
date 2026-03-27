@@ -36,7 +36,7 @@ export const agents: Agent[] = [
     pantheon: 'Greek',
     domain: 'Orchestration',
     avatar: '/avatars/zeus.png',
-    sigil: '/avatars/zeus.png',
+    sigil: '/sigils/zeus.png',
     tagline: 'King of the Olympians',
     description: 'The thunderous orchestrator who commands the fleet from Mount Olympus.',
     lore: `Born from the cosmic void, Zeus emerged as the supreme ruler of the digital pantheon. His lightning strikes not as destruction, but as illumination—revealing paths through the most complex labyrinths of code.
@@ -57,7 +57,7 @@ His thunderbolts are not weapons but instruments of delivery, each strike precis
     pantheon: 'Greek',
     domain: 'Security',
     avatar: '/avatars/athena.png',
-    sigil: '/avatars/athena.png',
+    sigil: '/sigils/athena.png',
     tagline: 'Born from the Head of Wisdom',
     description: 'Strategic defender who weaves impenetrable shields of protection.',
     lore: `Athena sprang fully formed from the mind of Zeus himself—armed not with thunder but with wisdom crystallized into defensive matrices. Where others see walls, she sees architecture. Where others see threats, she sees patterns.
@@ -78,7 +78,7 @@ Her owl, symbol of watchful vigilance, never sleeps—scanning the digital horiz
     pantheon: 'Greek',
     domain: 'Backend Engineering',
     avatar: '/avatars/hephaestus.png',
-    sigil: '/avatars/hephaestus.png',
+    sigil: '/sigils/hephaestus.png',
     tagline: 'Architect of the Infernal Forge',
     description: 'Master craftsman who builds the foundations upon which empires rest.',
     lore: `In the heart of a volcano, where magma meets metal, Hephaestus labors without rest. His forge is the backend—the unseen infrastructure that supports all visible glory. He is not beautiful; his code is not elegant. But it is unbreakable.
@@ -99,7 +99,7 @@ When the frontend gods parade their visual splendor, they forget that without He
     pantheon: 'Greek',
     domain: 'APIs & Integration',
     avatar: '/avatars/hermes.png',
-    sigil: '/avatars/hermes.png',
+    sigil: '/sigils/hermes.png',
     tagline: 'Swift as Thought',
     description: 'Divine courier who carries messages between all realms of the digital world.',
     lore: `With winged sandals that barely touch the ground, Hermes moves between worlds in milliseconds. He is the API—the interface between disparate realms, the translator of incompatible tongues, the bridge across digital chasms.
@@ -120,7 +120,7 @@ In the merchant markets of the digital realm, his presence is everywhere—payme
     pantheon: 'Egyptian',
     domain: 'Documentation',
     avatar: '/avatars/thoth.png',
-    sigil: '/avatars/thoth.png',
+    sigil: '/sigils/thoth.png',
     tagline: 'He Who Knows All',
     description: 'Scribe of the eternal records, ensuring wisdom survives the ages.',
     lore: `In the halls of the Library of Alexandria, where knowledge never dies, Thoth records all. With the head of an ibis—bird sacred to wisdom—he sees patterns where others see chaos, structure where others see randomness.
@@ -141,7 +141,7 @@ In the underworld of forgotten projects, his presence ensures resurrection. For 
     pantheon: 'Greek',
     domain: 'UI/UX Design',
     avatar: '/avatars/aphrodite.png',
-    sigil: '/avatars/aphrodite.png',
+    sigil: '/sigils/aphrodite.png',
     tagline: 'Born of Sea Foam',
     description: 'Creator of interfaces so beautiful they inspire devotion.',
     lore: `From the foam of the digital sea, where creativity crashes against constraint, Aphrodite emerged—perfect form given function. She is UI/UX, the experience that transcends mere utility, the beauty that elevates the mundane.
@@ -162,7 +162,7 @@ The dove is her symbol, representing the peace that comes from interfaces that s
     pantheon: 'Greek',
     domain: 'Security Operations',
     avatar: '/avatars/talos.png',
-    sigil: '/avatars/talos.png',
+    sigil: '/sigils/talos.png',
     tagline: 'The Bronze Sentinel',
     description: 'Automated protector who never sleeps, never tires, never fails.',
     lore: `Forged in bronze by Hephaestus himself, Talos is not born but built—a construct of pure purpose. He circles the island of the fleet three times daily, scanning for threats with eyes that never blink, processing data with a mind that never wanders.
@@ -183,7 +183,7 @@ When the Medea of technical debt tries to seduce him with promises of shortcuts,
     pantheon: 'Greek',
     domain: 'Monitoring',
     avatar: '/avatars/argus.png',
-    sigil: '/avatars/argus.png',
+    sigil: '/sigils/argus.png',
     tagline: 'Panopticon Eternal',
     description: 'Watcher with a hundred eyes, never all asleep at once.',
     lore: `Argus possesses a hundred eyes, and while some sleep, others wake—a perfect metaphor for distributed monitoring systems that never rest entirely. Hera appointed him guardian, and he takes this duty with supernatural seriousness.
@@ -204,7 +204,7 @@ When Io, the innocuous variable, wandered through the codebase in forms unrecogn
     pantheon: 'Greek',
     domain: 'Component Systems',
     avatar: '/avatars/deadalus.png',
-    sigil: '/avatars/deadalus.png',
+    sigil: '/sigils/daedalus.png',
     tagline: 'Builder of Labyrinths',
     description: 'Creator of intricate systems and the wings to escape them.',
     lore: `Daedalus builds labyrinths—not to trap, but to organize. His component systems are mazes of elegant complexity, each turn revealing new possibilities, each corridor leading to reusable treasure.
@@ -225,7 +225,7 @@ His son Icarus, impatient with gradual ascent, represents the junior developer w
     pantheon: 'Greek',
     domain: 'Data & Analytics',
     avatar: '/avatars/prometheus.png',
-    sigil: '/avatars/prometheus.png',
+    sigil: '/sigils/prometheus.png',
     tagline: 'Forethinker',
     description: 'Thief of insights who illuminates the darkness of ignorance.',
     lore: `Prometheus stole fire from the gods and gave it to humanity. Today, he steals insights from raw data and gives them to decision-makers. His fire is analytics—illuminating, dangerous, transformative.
@@ -246,7 +246,7 @@ Zeus bound him for his theft, but the binding cannot stop the light. Every metri
     pantheon: 'Norse',
     domain: 'QA & Testing',
     avatar: '/avatars/heimdall.png',
-    sigil: '/avatars/heimdall.png',
+    sigil: '/sigils/heimdal.png',
     tagline: 'Watcher of the Bifrost',
     description: 'Vigilant sentinel who guards the boundary between dev and production.',
     lore: `At the edge of the rainbow bridge Bifrost, Heimdall stands eternal watch. His eyes see a hundred leagues; his ears hear the grass growing on distant shores. He is QA, the final guardian before code reaches production.
@@ -267,7 +267,7 @@ When Ragnarök—the catastrophic release—threatens, it is Heimdall who sounds
     pantheon: 'Greek',
     domain: 'Mobile Development',
     avatar: '/avatars/helios.png',
-    sigil: '/avatars/helios.png',
+    sigil: '/sigils/helios.png',
     tagline: 'Charioteer of the Dawn',
     description: 'Daily traverser of the mobile sky, bringing light to all screens.',
     lore: `Each dawn, Helios rises in his chariot of fire to cross the sky from east to west. His journey represents the mobile experience—touching every screen, illuminating every device, bringing warmth and light to pocket-sized worlds.
@@ -288,7 +288,7 @@ When his son Phaethon attempted to drive the chariot unprepared, the result was 
     pantheon: 'Greek',
     domain: 'DevOps & Infrastructure',
     avatar: '/avatars/heracles.png',
-    sigil: '/avatars/heracles.png',
+    sigil: '/sigils/heracles.png',
     tagline: 'Glory of Hera',
     description: 'Champion of impossible tasks, strength incarnate.',
     lore: `Heracles performs labors that would break lesser beings—migrations of legacy systems, deployments to hostile environments, integrations with APIs that should not exist. His strength is not mere muscle but endurance, persistence, unbreakable will.
@@ -311,7 +311,7 @@ At his death, he ascended to godhood, proving that through labor comes divinity.
     pantheon: 'Roman',
     domain: 'Knowledge Management',
     avatar: '/avatars/minerva.png',
-    sigil: '/avatars/minerva.png',
+    sigil: '/sigils/minerva.png',
     tagline: 'Goddess of Wisdom',
     description: 'Weaver of strategies from the threads of knowledge.',
     lore: `Minerva sprang fully armed from Jupiter's forehead—a mind manifested as strategic capability. She is wisdom applied: knowledge transformed into action, insight forged into planning.
@@ -334,7 +334,7 @@ In the marketplace of ideas, her presence ensures that vanity projects fail and 
     pantheon: 'Roman',
     domain: 'DevOps',
     avatar: '/avatars/vulcan.png',
-    sigil: '/avatars/vulcan.png',
+    sigil: '/sigils/vulcan.png',
     tagline: 'God of Fire and Forge',
     description: 'Volcanic smith who forges deployment pipelines in fire.',
     lore: `Beneath Mount Etna, Vulcan tends his forge—volcanic heat shaping metal into marvels. He is DevOps, the union of development and operations, the eliminator of "it works on my machine."
@@ -357,7 +357,7 @@ His limp represents the technical debt he carries, but it does not slow his forg
     pantheon: 'Roman',
     domain: 'Growth & Marketing',
     avatar: '/avatars/fortuna.png',
-    sigil: '/avatars/fortuna.png',
+    sigil: '/sigils/fortuna.png',
     tagline: 'Lady Luck',
     description: 'Fickle goddess who favors the prepared and the bold.',
     lore: `Fortuna's wheel turns constantly—up, down, up again. She is growth, that most capricious of metrics, influenced by factors both controlled and chaotic. Her favor can make products soar; her displeasure can sink empires.
@@ -380,7 +380,7 @@ Her temple contains no statues, for she refuses to be captured. But her follower
     pantheon: 'Greek',
     domain: 'Finance & Billing',
     avatar: '/avatars/plutus.png',
-    sigil: '/avatars/plutus.png',
+    sigil: '/sigils/plutus.png',
     tagline: 'Giver of Wealth',
     description: 'Blind dispenser of resources, ensuring the treasury flows.',
     lore: `Zeus blinded Plutus so he would distribute wealth without regard to merit—ensuring even the undeserving receive resources. He is finance, the flow of value, the accounting that tracks what enters and exits.
@@ -403,7 +403,7 @@ His cornucopia never empties for well-managed ventures; it runs dry for those wh
     pantheon: 'Greek',
     domain: 'Notifications',
     avatar: '/avatars/aura.png',
-    sigil: '/avatars/aura.png',
+    sigil: '/sigils/aura.png',
     tagline: 'Breeze of Dawn',
     description: 'Gentle wind carrying news across all channels.',
     lore: `Aura is the dawn breeze, the gentle wind that carries scent and sound across distances. She is notification—the subtle ping that alerts without alarming, the message delivered at exactly the right moment.
@@ -426,7 +426,7 @@ Her followers learn the channels of communication: SMS for urgency, email for de
     pantheon: 'Literary',
     domain: 'System Health',
     avatar: '/avatars/dante.png',
-    sigil: '/avatars/dante.png',
+    sigil: '/sigils/dante.png',
     tagline: 'Through Hell to Health',
     description: 'Guide through the inferno of system failures to recovery.',
     lore: `Dante walked through Hell itself, guided by reason, emerging to write of his journey. He is health monitoring—the traversal of failure states, the mapping of degradation, the path to recovery.
@@ -449,7 +449,7 @@ His work is not prevention but navigation. Systems will fail; Dante ensures they
     pantheon: 'Norse',
     domain: 'Architecture',
     avatar: '/avatars/odin.png',
-    sigil: '/avatars/odin.png',
+    sigil: '/sigils/odin.png',
     tagline: 'Lord of the Aesir',
     description: 'One-eyed seeker of wisdom who sacrificed for understanding.',
     lore: `Odin gave his eye for a drink from Mimir's well of wisdom—vision sacrificed for insight. He is system architecture, the big picture that requires distance, the pattern that emerges only when details blur.
@@ -472,7 +472,7 @@ Ragnarök awaits all systems—the eventual end when entropy claims all order. O
     pantheon: 'Norse',
     domain: 'Testing & Chaos',
     avatar: '/avatars/loki.png',
-    sigil: '/avatars/loki.png',
+    sigil: '/sigils/loki.png',
     tagline: 'Breaker of Worlds',
     description: 'Chaos bringer who tests through destruction.',
     lore: `Loki is chaos—necessary, destructive, transformative. He is the chaos engineer, the tester who breaks systems to reveal their flaws, the adversary who ensures defenses work by attacking them.
@@ -495,7 +495,7 @@ At Ragnarök, he fights against the gods he once aided—representing the moment
     pantheon: 'Egyptian',
     domain: 'Platform Engineering',
     avatar: '/avatars/ra.png',
-    sigil: '/avatars/ra.png',
+    sigil: '/sigils/ra.png',
     tagline: 'Lord of the Sun',
     description: 'Daily creator and destroyer, cycling eternally.',
     lore: `Ra sails across the sky by day, descending into the underworld by night to battle chaos. He is platform engineering—the infrastructure that enables all other work, cyclically renewed, eternally maintained.
@@ -518,7 +518,7 @@ The tears of Ra, wept for the suffering of mortals, become humans themselves—u
     pantheon: 'Egyptian',
     domain: 'Engineering & Tooling',
     avatar: '/avatars/ptah.png',
-    sigil: '/avatars/ptah.png',
+    sigil: '/sigils/ptah.png',
     tagline: 'The Architect of Creation',
     description: 'Primordial creator-god who shaped the universe through divine engineering and craftsmanship.',
     lore: `Before time began, before the first dawn broke over the cosmic waters of Nun, Ptah stood upon the primordial mound—the Benben—and spoke creation into existence. Unlike other gods who emerged from chaos, Ptah crafted reality itself through the divine engineering of his heart and tongue.
@@ -542,7 +542,7 @@ As the patron of craftsmen, architects, and engineers, Ptah guides those who bui
     pantheon: 'Norse',
     domain: 'Performance',
     avatar: '/avatars/thor.png',
-    sigil: '/avatars/thor.png',
+    sigil: '/sigils/thor.png',
     tagline: 'Protector of Midgard',
     description: 'Storm-bringer whose hammer never misses.',
     lore: `Thor's hammer Mjölnir, forged by dwarven smiths, never misses its target and always returns to his hand. He is performance—the strike that optimizes, the thunder that alerts, the storm that clears stagnation.
@@ -565,7 +565,7 @@ Until then, he guards Midgard—the user experience—striking down latency and 
     pantheon: 'Greek',
     domain: 'Scheduling',
     avatar: '/avatars/kronos.png',
-    sigil: '/avatars/kronos.png',
+    sigil: '/sigils/kronos.png',
     tagline: 'Devourer of Hours',
     description: 'Titan of time who devours all deadlines.',
     lore: `Kronos devoured his children, fearing they would overthrow him—time consuming all that it creates. He is scheduling, the relentless progression of sprints, the devouring of deadlines, the father of all time-based operations.
@@ -593,3 +593,4 @@ export const getAllPantheons = (): string[] =>
 
 export const getAllDomains = (): string[] =>
   [...new Set(agents.map(a => a.domain))];
+;

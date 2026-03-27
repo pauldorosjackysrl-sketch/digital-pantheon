@@ -139,12 +139,14 @@ function formatRuntime(task: Task): string {
   return `${seconds}s`;
 }
 
-// Greek-themed columns representing stages of divine labor (simplified to 4)
+// Greek-themed columns representing the 6 stages of divine workflow
 const columns = [
-  { id: 'backlog', title: 'Backlog', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes' },
-  { id: 'in_progress', title: 'In Progress', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus' },
-  { id: 'review', title: 'Review', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena' },
-  { id: 'done', title: 'Done', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Apollo' },
+  { id: 'inbox', title: 'Offerings', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes' },
+  { id: 'assigned', title: 'Blessed', subtitle: 'Divine Assignment', color: 'border-blue-400', icon: '✨', divine: 'Apollo' },
+  { id: 'in_progress', title: 'Forging', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus' },
+  { id: 'testing', title: 'Trials', subtitle: 'Forge of Testing', color: 'border-amber-500', icon: '⚔️', divine: 'Talos' },
+  { id: 'review', title: 'Judgment', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena' },
+  { id: 'done', title: 'Ascended', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Zeus' },
 ] as const;
 
 export default function TasksPage() {
@@ -162,14 +164,7 @@ export default function TasksPage() {
   };
 
   const getColumnTasks = (columnId: string): Task[] => {
-    const statusMap: Record<string, Task['status'][]> = {
-      backlog: ['inbox'],
-      in_progress: ['assigned', 'in_progress'],
-      review: ['testing', 'review'],
-      done: ['done'],
-    };
-    const statuses = statusMap[columnId] || [];
-    return tasks.filter(task => statuses.includes(task.status));
+    return tasks.filter(task => task.status === columnId);
   };
 
   const handleNewTask = async (agentId: string, prompt: string, project: string | null) => {
@@ -282,7 +277,7 @@ export default function TasksPage() {
         {columns.map((column) => (
           <div
             key={column.id}
-            className={`flex-shrink-0 w-80 flex flex-col max-h-full relative`}
+            className={`flex-shrink-0 w-72 flex flex-col max-h-full relative`}
           >
             {/* Column Header - Capital Style */}
             <div className={`bg-gradient-to-br from-[rgba(26,31,46,0.95)] to-[rgba(13,17,23,0.98)] rounded-t-lg border-t-4 ${column.color} border-x border-b-0 border-[rgba(212,175,55,0.2)] relative overflow-hidden`}>
@@ -346,7 +341,8 @@ export default function TasksPage() {
                       <div className="min-w-0">
                         <h3 className="font-semibold text-[#F5F1E8] group-hover:text-[#D4AF37] transition-colors leading-tight">
                           {task.title}
-                        </h3>                        <p className="mt-1 text-[11px] text-[#A09080] leading-relaxed">
+                        </h3>
+                        <p className="mt-1 text-[11px] text-[#A09080] leading-relaxed">
                           {formatAgentName(task.assignee)} • {formatRuntime(task)} • {status.label}
                         </p>
                       </div>
@@ -356,6 +352,14 @@ export default function TasksPage() {
                       <p className="text-xs text-[#A09080] mb-3 line-clamp-2 leading-relaxed">
                         {task.description}
                       </p>
+                    )}
+
+                    {/* Project Path */}
+                    {task.metadata?.project && (
+                      <div className="mb-3 flex items-center gap-1.5 text-[10px] text-[#4A9B9B] bg-[rgba(74,155,155,0.1)] px-2 py-1 rounded border border-[rgba(74,155,155,0.2)]">
+                        <span>📁</span>
+                        <span className="truncate font-mono">{task.metadata.project}</span>
+                      </div>
                     )}
 
                     {/* Subtasks indicator */}

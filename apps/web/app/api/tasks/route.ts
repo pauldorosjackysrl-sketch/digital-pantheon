@@ -138,7 +138,8 @@ async function zeusAnalyzeTask(
       '4. Add inline code comments where helpful\n\n' +
       '**Output Required:**\n' +
       '- Documentation written\n' +
-      '- Updated files list';
+      '- Updated files list' +
+      projectContext;
     
     analyses.push({
       agent: 'thoth',
@@ -254,7 +255,7 @@ async function analyzeAndOrchestrate(
   }
 
   // Also check for simple keyword matches as backup
-  for (const [keyword, config] of Object.entries(keywordAgentMap)) {
+  for (const [keyword, config] of Object.entries(keywordAgentMap) as [string, { agent: string; icon: string; description: string }][]) {
     // Skip if we already have this agent from analysis
     const alreadySpawned = spawnedSubtasks.some(st => st.assignee === config.agent);
     if (alreadySpawned) continue;
@@ -390,7 +391,7 @@ export async function GET(): Promise<NextResponse> {
       createdAt: task.created_at,
       updatedAt: task.updated_at,
       completedAt: task.status === 'done' ? task.updated_at : undefined,
-      metadata: task.metadata as { orchestrated?: boolean; orchestrationType?: 'zeus'; keywords?: string[] } | undefined,
+      metadata: task.metadata as { orchestrated?: boolean; orchestrationType?: 'zeus'; keywords?: string[]; project?: string } | undefined,
     }));
 
     return NextResponse.json({

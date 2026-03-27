@@ -16,6 +16,7 @@ const availableProjects = [
   { path: '/data/repos/pantheon/', label: 'Pantheon (This Project)' },
   { path: '/data/repos/factory-repos/', label: 'Factory Repos' },
   { path: '/data/repos/projects/', label: 'Projects' },
+  { path: '/data/repos/mythic-fleet/', label: 'Mythic Fleet' },
 ];
 
 const divineAgents = [

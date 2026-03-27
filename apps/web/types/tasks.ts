@@ -32,6 +32,7 @@ export interface Task {
     orchestrated?: boolean;
     orchestrationType?: 'zeus';
     keywords?: string[];
+    project?: string;
   };
 }
 

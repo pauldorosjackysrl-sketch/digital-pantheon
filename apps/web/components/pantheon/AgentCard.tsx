@@ -17,6 +17,7 @@ export function AgentCard({ agent, index = 0 }: AgentCardProps) {
       case 'Roman': return 'from-red-500/20 to-orange-500/20';
       case 'Norse': return 'from-cyan-500/20 to-blue-500/20';
       case 'Egyptian': return 'from-yellow-500/20 to-amber-500/20';
+      case 'Literary': return 'from-emerald-500/20 to-teal-500/20';
       default: return 'from-gray-500/20 to-slate-500/20';
     }
   };
@@ -27,7 +28,30 @@ export function AgentCard({ agent, index = 0 }: AgentCardProps) {
       case 'Roman': return 'border-red-500/30';
       case 'Norse': return 'border-cyan-500/30';
       case 'Egyptian': return 'border-yellow-500/30';
+      case 'Literary': return 'border-emerald-500/30';
       default: return 'border-gray-500/30';
+    }
+  };
+
+  const getPantheonGlow = (pantheon: string) => {
+    switch (pantheon) {
+      case 'Greek': return 'shadow-[0_0_30px_rgba(59,130,246,0.5)]';
+      case 'Roman': return 'shadow-[0_0_30px_rgba(239,68,68,0.5)]';
+      case 'Norse': return 'shadow-[0_0_30px_rgba(6,182,212,0.5)]';
+      case 'Egyptian': return 'shadow-[0_0_30px_rgba(234,179,8,0.5)]';
+      case 'Literary': return 'shadow-[0_0_30px_rgba(16,185,129,0.5)]';
+      default: return 'shadow-[0_0_30px_rgba(212,175,55,0.5)]';
+    }
+  };
+
+  const getPantheonRingColor = (pantheon: string) => {
+    switch (pantheon) {
+      case 'Greek': return 'from-blue-400 via-purple-400 to-blue-400';
+      case 'Roman': return 'from-red-400 via-orange-400 to-red-400';
+      case 'Norse': return 'from-cyan-400 via-blue-400 to-cyan-400';
+      case 'Egyptian': return 'from-yellow-400 via-amber-400 to-yellow-400';
+      case 'Literary': return 'from-emerald-400 via-teal-400 to-emerald-400';
+      default: return 'from-[#D4AF37] via-[#F4E4A6] to-[#D4AF37]';
     }
   };
 
@@ -61,18 +85,37 @@ export function AgentCard({ agent, index = 0 }: AgentCardProps) {
           
           {/* Card Content */}
           <div className="relative p-5">
-            {/* Header with Avatar and Emoji */}
+            {/* Header with Sigil and Emoji */}
             <div className="flex items-start gap-4 mb-4">
               <div className="relative">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#D4AF37]/30 group-hover:border-[#D4AF37] transition-colors duration-300">
+                {/* Glow Ring Effect */}
+                <div className={`
+                  absolute inset-0 rounded-full blur-md
+                  bg-gradient-to-r ${getPantheonRingColor(agent.pantheon)}
+                  opacity-0 group-hover:opacity-100
+                  transition-all duration-500
+                  scale-110
+                `} />
+                
+                {/* Sigil Container */}
+                <div className={`
+                  relative w-20 h-20 rounded-full overflow-hidden
+                  border-2 border-[#D4AF37]/30 
+                  group-hover:border-[#D4AF37] 
+                  group-hover:${getPantheonGlow(agent.pantheon)}
+                  transition-all duration-300
+                  bg-[#0D1117]
+                `}>
                   <Image
-                    src={agent.avatar}
+                    src={agent.sigil}
                     alt={agent.name}
-                    width={64}
-                    height={64}
+                    width={80}
+                    height={80}
                     className="w-full h-full object-cover"
                   />
                 </div>
+                
+                {/* Emoji Badge */}
                 <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#1a1f2e] border border-[#D4AF37]/30 flex items-center justify-center text-sm">
                   {agent.emoji}
                 </div>
