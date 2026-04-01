@@ -1,4 +1,4 @@
-import thorSigil from '/sigils/thor.png';
+const thorSigil = '/sigils/thor.png';
 
 export default function ThorEmblem() {
   return (

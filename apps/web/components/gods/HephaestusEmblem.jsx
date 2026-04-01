@@ -1,4 +1,4 @@
-import hephaestusSigil from '/sigils/hephaestus.png';
+const hephaestusSigil = '/sigils/hephaestus.png';
 export default function HephaestusEmblem() {
   return (
     <div className="emblem-card card-hephaestus">

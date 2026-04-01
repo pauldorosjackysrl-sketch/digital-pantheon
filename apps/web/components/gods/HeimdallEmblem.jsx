@@ -1,4 +1,4 @@
-import heimdallSigil from '/sigils/heimdall.png';
+const heimdallSigil = '/sigils/heimdal.png';
 export default function HeimdallEmblem() {
   return (
     <div className="emblem-card card-heimdall">

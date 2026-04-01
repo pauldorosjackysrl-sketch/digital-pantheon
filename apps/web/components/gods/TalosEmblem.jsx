@@ -1,4 +1,4 @@
-import talosSigil from '/sigils/talos.png';
+const talosSigil = '/sigils/talos.png';
 export default function TalosEmblem() {
   return (
     <div className="emblem-card card-talos">

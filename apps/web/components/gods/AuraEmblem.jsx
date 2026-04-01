@@ -1,4 +1,4 @@
-import auraSigil from '/sigils/aura.png';
+const auraSigil = '/sigils/aura.png';
 export default function AuraEmblem() {
   return (
     <div className="emblem-card card-aura">

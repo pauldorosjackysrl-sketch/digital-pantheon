@@ -1,16 +1,11 @@
 'use client';
 
-import { Inter, Cinzel, JetBrains_Mono } from 'next/font/google';
 import { useEffect, useMemo, useState } from 'react';
 import { AgentToolbar } from './components/AgentToolbar';
 import { ChatHeader } from './components/ChatHeader';
 import { ChatInput } from './components/ChatInput';
 import { MessageList } from './components/MessageList';
 import type { AgentDefinition, AgentStatus, ChamberMessage, ChamberSession } from './components/types';
-
-const inter = Inter({ subsets: ['latin'] });
-const cinzel = Cinzel({ subsets: ['latin'], weight: ['600'] });
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'] });
 
 const commandSuggestions = [
   { command: '/spawn [agent]', description: 'Spawn agent' },
@@ -252,7 +247,7 @@ export default function CommanderPage() {
 
   return (
     <div
-      className={`${inter.className} -m-8 flex h-[calc(100vh-4rem)] overflow-hidden bg-[#0A0A0F] text-[#F5F5F0]`}
+      className="font-inter -m-8 flex h-[calc(100vh-4rem)] overflow-hidden bg-[#0A0A0F] text-[#F5F5F0]"
       style={{
         backgroundImage:
           'radial-gradient(circle at top, rgba(212,175,55,0.08), transparent 30%), radial-gradient(circle at 20% 20%, rgba(255,255,255,0.03), transparent 20%), linear-gradient(180deg, #0A0A0F 0%, #09090D 100%)',
@@ -374,7 +369,7 @@ export default function CommanderPage() {
           {filteredSessions.length === 0 ? (
             <div className="mx-3 mt-6 rounded-3xl border border-[rgba(212,175,55,0.12)] bg-[rgba(255,255,255,0.02)] px-6 py-10 text-center">
               <div className="mb-4 text-4xl">🏛️</div>
-              <p className={`${cinzel.className} text-lg text-[#F5F5F0]`}>The chamber awaits your first command</p>
+              <p className="font-cinzel text-lg text-[#F5F5F0]">The chamber awaits your first command</p>
             </div>
           ) : null}
         </div>
@@ -400,7 +395,7 @@ export default function CommanderPage() {
             >
               <MenuIcon />
             </button>
-            <span className={`${cinzel.className} text-sm tracking-[0.18em] text-[#D4AF37]`}>Commander's Chamber</span>
+            <span className="font-cinzel text-sm tracking-[0.18em] text-[#D4AF37]">Commander's Chamber</span>
             <div className="w-10" />
           </div>
 
@@ -429,7 +424,7 @@ export default function CommanderPage() {
                   <span>Gateway Connected</span>
                 </div>
                 <div>{Math.min(3, agents.length - 1)} Agents Active</div>
-                <div className={jetbrainsMono.className}>Last sync: {lastSync}</div>
+                <div className="font-mono">Last sync: {lastSync}</div>
               </div>
             </div>
           </div>

@@ -12,10 +12,181 @@ import {
 } from './types';
 
 /**
- * Assign a task to the most suitable available agent
- * @param taskId - The ID of the task to assign
- * @returns TaskAssignmentResult with success status and agent assignment
+ * Check for conflicting file locks before task assignment
+ * @param filePaths - Array of file paths to check
+ * @param excludeTaskId - Task ID to exclude from conflict check (the current task)
+ * @returns Array of conflicting locks with task and agent info
  */
+export async function checkFileConflicts(
+  filePaths: string[],
+  excludeTaskId?: string
+): Promise<Array<{ filePath: string; taskId: string; agentId: string; lockedAt: string }>> {
+  try {
+    const { data: locks, error } = await supabase
+      .from('factory_file_locks')
+      .select('*')
+      .in('file_path', filePaths)
+      .gt('expires_at', new Date().toISOString());
+
+    if (error || !locks) {
+      return [];
+    }
+
+    return locks
+      .filter(lock => lock.task_id !== excludeTaskId)
+      .map(lock => ({
+        filePath: lock.file_path,
+        taskId: lock.task_id,
+        agentId: lock.agent_id,
+        lockedAt: lock.locked_at,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Acquire file locks for a task
+ * @param taskId - The task ID acquiring the locks
+ * @param agentId - The agent ID acquiring the locks
+ * @param filePaths - Array of file paths to lock
+ * @param durationMinutes - Lock duration in minutes (default: 60)
+ * @returns FileLockResult for each file path
+ */
+export async function acquireFileLocks(
+  taskId: string,
+  agentId: string,
+  filePaths: string[],
+  durationMinutes = 60
+): Promise<FileLockResult[]> {
+  const results: FileLockResult[] = [];
+  const expiresAt = new Date();
+  expiresAt.setMinutes(expiresAt.getMinutes() + durationMinutes);
+
+  for (const filePath of filePaths) {
+    try {
+      // Check for existing lock
+      const conflicts = await checkFileConflicts([filePath], taskId);
+      if (conflicts.length > 0) {
+        const conflict = conflicts[0];
+        results.push({
+          success: false,
+          filePath,
+          error: `File locked by ${conflict.agentId} for task ${conflict.taskId}`,
+          conflictingTaskId: conflict.taskId,
+          conflictingAgentId: conflict.agentId,
+        });
+        continue;
+      }
+
+      // Acquire lock
+      const { data: lock, error } = await supabase
+        .from('factory_file_locks')
+        .insert({
+          file_path: filePath,
+          task_id: taskId,
+          agent_id: agentId,
+          expires_at: expiresAt.toISOString(),
+          metadata: { acquiredAt: new Date().toISOString() },
+        })
+        .select()
+        .single();
+
+      if (error) {
+        results.push({
+          success: false,
+          filePath,
+          error: error.message,
+        });
+      } else {
+        results.push({
+          success: true,
+          lockId: lock.id,
+          filePath,
+        });
+      }
+    } catch (error) {
+      results.push({
+        success: false,
+        filePath,
+        error: error instanceof Error ? error.message : 'Unknown error acquiring lock',
+      });
+    }
+  }
+
+  return results;
+}
+
+/**
+ * Release file locks for a task
+ * @param taskId - The task ID releasing locks
+ * @param filePaths - Optional specific file paths to release (if not provided, releases all)
+ * @returns True if successful
+ */
+export async function releaseFileLocks(
+  taskId: string,
+  filePaths?: string[]
+): Promise<boolean> {
+  try {
+    let query = supabase
+      .from('factory_file_locks')
+      .delete()
+      .eq('task_id', taskId);
+
+    if (filePaths && filePaths.length > 0) {
+      query = query.in('file_path', filePaths);
+    }
+
+    const { error } = await query;
+
+    if (error) {
+      console.error('Failed to release file locks:', error);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Error releasing file locks:', error);
+    return false;
+  }
+}
+
+/**
+ * Extend file lock duration
+ * @param taskId - The task ID extending locks
+ * @param additionalMinutes - Additional minutes to extend
+ * @returns True if successful
+ */
+export async function extendFileLocks(
+  taskId: string,
+  additionalMinutes = 30
+): Promise<boolean> {
+  try {
+    const { data: locks, error: fetchError } = await supabase
+      .from('factory_file_locks')
+      .select('*')
+      .eq('task_id', taskId);
+
+    if (fetchError || !locks) {
+      return false;
+    }
+
+    for (const lock of locks) {
+      const currentExpiry = new Date(lock.expires_at);
+      const newExpiry = new Date(currentExpiry.getTime() + additionalMinutes * 60000);
+
+      await supabase
+        .from('factory_file_locks')
+        .update({ expires_at: newExpiry.toISOString() })
+        .eq('id', lock.id);
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Error extending file locks:', error);
+    return false;
+  }
+}
 export async function assignTaskToAgent(taskId: string): Promise<TaskAssignmentResult> {
   try {
     // Fetch the task details
@@ -84,11 +255,14 @@ export async function assignTaskToAgent(taskId: string): Promise<TaskAssignmentR
     }
 
     // Find available agents with matching capabilities
+    // Default max concurrent tasks per agent is 3
+    const MAX_CONCURRENT_TASKS = 3;
+    
     const { data: availableAgents, error: agentError } = await supabase
       .from('factory_agent_workload')
       .select('*')
       .eq('status', 'available')
-      .lt('active_tasks_count', supabase.rpc('get_max_concurrent_tasks'))
+      .lt('active_tasks_count', MAX_CONCURRENT_TASKS)
       .order('active_tasks_count', { ascending: true })
       .order('total_tasks_completed', { ascending: false });
 

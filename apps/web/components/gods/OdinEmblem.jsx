@@ -1,4 +1,4 @@
-import odinSigil from '/sigils/odin.png';
+const odinSigil = '/sigils/odin.png';
 export default function OdinEmblem() {
   // The 24 characters of the Elder Futhark
   const runes = ["ᚠ","ᚢ","ᚦ","ᚨ","ᚱ","ᚲ","ᚷ","ᚹ","ᚺ","ᚾ","ᛁ","ᛃ","ᛇ","ᛈ","ᛉ","ᛊ","ᛏ","ᛒ","ᛖ","ᛗ","ᛚ","ᛜ","ᛟ","ᛞ"];

@@ -1,4 +1,4 @@
-import argusSigil from '/sigils/argus.png';
+const argusSigil = '/sigils/argus.png';
 export default function ArgusEmblem() {
   return (
     <div className="emblem-card card-argus">

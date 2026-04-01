@@ -8,6 +8,7 @@ interface UseTasksReturn {
   subtasks: Record<string, Subtask[]>;
   loading: boolean;
   error: string | null;
+  staleTaskCount: number;
   createTask: (task: {
     title: string;
     description: string;
@@ -15,9 +16,12 @@ interface UseTasksReturn {
     priority: 'urgent' | 'high' | 'medium' | 'low';
     project?: string;
   }) => Promise<{ success: boolean; task?: Task; message?: string }>;
-  updateTask: (id: string, updates: Partial<Task>) => Promise<boolean>;
+  updateTask: (id: string, updates: Partial<Task> & { oldStatus?: string }) => Promise<boolean>;
   deleteTask: (id: string) => Promise<boolean>;
+  cleanupStaleTasks: () => Promise<{ success: boolean; count?: number; message?: string }>;
   refresh: () => void;
+  setIncludeStale: (include: boolean) => void;
+  includeStale: boolean;
 }
 
 export function useTasks(pollInterval = 10000): UseTasksReturn {
@@ -25,17 +29,23 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
   const [subtasks, setSubtasks] = useState<Record<string, Subtask[]>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [includeStale, setIncludeStale] = useState(false);
+  const [staleTaskCount, setStaleTaskCount] = useState(0);
 
   // Fetch tasks from API
   const fetchTasks = useCallback(async () => {
     try {
-      const response = await fetch('/api/tasks');
+      const url = `/api/tasks${includeStale ? '?includeStale=true' : ''}`;
+      const response = await fetch(url);
       if (!response.ok) throw new Error('Failed to fetch tasks');
-      
+
       const data = await response.json();
       if (data.success) {
         setTasks(data.tasks);
         setSubtasks(data.subtasks);
+        // Estimate stale count from total - visible
+        const totalTasks = data.tasks.length + (data.staleCount || 0);
+        setStaleTaskCount(data.staleCount || 0);
         setError(null);
       } else {
         throw new Error(data.message || 'Failed to fetch tasks');
@@ -45,7 +55,7 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [includeStale]);
 
   // Initial fetch
   useEffect(() => {
@@ -74,7 +84,7 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
         // Refresh tasks to get the new one
         await fetchTasks();
@@ -83,15 +93,15 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
         return { success: false, message: data.message };
       }
     } catch (err) {
-      return { 
-        success: false, 
-        message: err instanceof Error ? err.message : 'Failed to create task' 
+      return {
+        success: false,
+        message: err instanceof Error ? err.message : 'Failed to create task'
       };
     }
   };
 
   // Update task
-  const updateTask = async (id: string, updates: Partial<Task>) => {
+  const updateTask = async (id: string, updates: Partial<Task> & { oldStatus?: string }) => {
     try {
       const response = await fetch(`/api/tasks?id=${id}`, {
         method: 'PATCH',
@@ -126,14 +136,42 @@ export function useTasks(pollInterval = 10000): UseTasksReturn {
     }
   };
 
+  // Cleanup stale tasks
+  const cleanupStaleTasks = async () => {
+    try {
+      const response = await fetch('/api/tasks/cleanup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        await fetchTasks();
+        return { success: true, count: data.count, message: data.message };
+      } else {
+        return { success: false, message: data.message };
+      }
+    } catch (err) {
+      return {
+        success: false,
+        message: err instanceof Error ? err.message : 'Failed to cleanup stale tasks'
+      };
+    }
+  };
+
   return {
     tasks,
     subtasks,
     loading,
     error,
+    staleTaskCount,
     createTask,
     updateTask,
     deleteTask,
+    cleanupStaleTasks,
     refresh: fetchTasks,
+    setIncludeStale,
+    includeStale,
   };
 }

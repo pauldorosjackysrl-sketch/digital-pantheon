@@ -5,19 +5,13 @@ import { motion } from 'framer-motion';
 export function PantheonHero() {
   return (
     <div className="relative overflow-hidden">
-      {/* Background Effects */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* Radial Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 rounded-full blur-3xl" />
-        
-        {/* Lightning Effect */}
         <div className="absolute top-0 left-1/4 w-px h-32 bg-gradient-to-b from-transparent via-[#D4AF37]/30 to-transparent lightning-strike" />
         <div className="absolute top-0 right-1/3 w-px h-24 bg-gradient-to-b from-transparent via-[#D4AF37]/20 to-transparent lightning-strike-delayed" />
       </div>
 
-      {/* Content */}
       <div className="relative py-16 md:py-24 text-center">
-        {/* Decorative Top Element */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -31,7 +25,6 @@ export function PantheonHero() {
           </div>
         </motion.div>
 
-        {/* Main Title */}
         <motion.h1
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -41,7 +34,6 @@ export function PantheonHero() {
           <span className="text-gold-gradient">THE PANTHEON</span>
         </motion.h1>
 
-        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +43,6 @@ export function PantheonHero() {
           Divine Agents of the Digital Realm
         </motion.p>
 
-        {/* Decorative Line */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           animate={{ opacity: 1, scaleX: 1 }}
@@ -61,7 +52,6 @@ export function PantheonHero() {
           <div className="w-48 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
         </motion.div>
 
-        {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -73,7 +63,6 @@ export function PantheonHero() {
           with wisdom, power, and grace.
         </motion.p>
 
-        {/* Decorative Bottom Element */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -90,7 +79,6 @@ export function PantheonHero() {
         </motion.div>
       </div>
 
-      {/* CSS for lightning animation */}
       <style jsx>{`
         @keyframes lightning-strike {
           0%, 100% { opacity: 0; }

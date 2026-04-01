@@ -1,4 +1,4 @@
-import athenaSigil from '/sigils/athena.png';
+const athenaSigil = '/sigils/athena.png';
 
 export default function AthenaEmblem() {
   return (

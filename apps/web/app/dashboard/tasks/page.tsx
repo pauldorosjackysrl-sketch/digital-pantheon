@@ -45,30 +45,44 @@ const taskTypes: Record<string, string> = {
   user: 'User Task',
 };
 
-const statusConfig: Record<Task['status'], { label: string; className: string }> = {
+// Status configuration aligned with Pantheon 6-stage workflow
+// Offerings -> Blessed -> Forging -> Trials -> Judgment -> Ascended
+const statusConfig: Record<Task['status'], { label: string; className: string; stage: string; description: string }> = {
   inbox: {
-    label: 'Backlog',
+    label: 'Inbox',
     className: 'border-stone-400/30 bg-stone-500/10 text-stone-200',
+    stage: 'Offerings',
+    description: 'Awaiting divine blessing',
   },
   assigned: {
-    label: 'In Progress',
-    className: 'border-orange-400/30 bg-orange-500/10 text-orange-200',
+    label: 'Assigned',
+    className: 'border-blue-400/30 bg-blue-500/10 text-blue-200',
+    stage: 'Blessed',
+    description: 'Divinely assigned, awaiting forge',
   },
   in_progress: {
     label: 'In Progress',
     className: 'border-orange-400/30 bg-orange-500/10 text-orange-200',
+    stage: 'Forging',
+    description: 'Being forged in Hephaestus\' fire',
   },
   testing: {
-    label: 'Review',
-    className: 'border-amber-400/30 bg-amber-500/10 text-amber-200',
+    label: 'Testing',
+    className: 'border-amber-500/30 bg-amber-500/10 text-amber-200',
+    stage: 'Trials',
+    description: 'Trials of testing and validation',
   },
   review: {
     label: 'Review',
-    className: 'border-amber-400/30 bg-amber-500/10 text-amber-200',
+    className: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+    stage: 'Judgment',
+    description: 'Awaiting Athena\'s judgment',
   },
   done: {
     label: 'Done',
     className: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200',
+    stage: 'Ascended',
+    description: 'Task has ascended to the Elysian Fields',
   },
 };
 
@@ -140,19 +154,22 @@ function formatRuntime(task: Task): string {
 }
 
 // Greek-themed columns representing the 6 stages of divine workflow
+// Aligned with Pantheon doctrine: Offerings -> Blessed -> Forging -> Trials -> Judgment -> Ascended
 const columns = [
-  { id: 'inbox', title: 'Offerings', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes' },
-  { id: 'assigned', title: 'Blessed', subtitle: 'Divine Assignment', color: 'border-blue-400', icon: '✨', divine: 'Apollo' },
-  { id: 'in_progress', title: 'Forging', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus' },
-  { id: 'testing', title: 'Trials', subtitle: 'Forge of Testing', color: 'border-amber-500', icon: '⚔️', divine: 'Talos' },
-  { id: 'review', title: 'Judgment', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena' },
-  { id: 'done', title: 'Ascended', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Zeus' },
+  { id: 'inbox', title: 'Offerings', subtitle: 'Gifts to the Gods', color: 'border-stone-400', icon: '🏺', divine: 'Hermes', description: 'New tasks await divine blessing' },
+  { id: 'assigned', title: 'Blessed', subtitle: 'Divine Assignment', color: 'border-blue-400', icon: '✨', divine: 'Apollo', description: 'Assigned and ready for work' },
+  { id: 'in_progress', title: 'Forging', subtitle: 'Hephaestus\' Fire', color: 'border-orange-500', icon: '🔥', divine: 'Hephaestus', description: 'Actively being crafted' },
+  { id: 'testing', title: 'Trials', subtitle: 'Forge of Testing', color: 'border-amber-500', icon: '⚔️', divine: 'Talos', description: 'Quality trials in progress' },
+  { id: 'review', title: 'Judgment', subtitle: 'Athena\'s Wisdom', color: 'border-amber-400', icon: '🦉', divine: 'Athena', description: 'Awaiting final approval' },
+  { id: 'done', title: 'Ascended', subtitle: 'Elysian Fields', color: 'border-emerald-500', icon: '👑', divine: 'Zeus', description: 'Completed and celebrated' },
 ] as const;
 
 export default function TasksPage() {
-  const { tasks, subtasks, loading, error, createTask, refresh } = useTasks(10000);
+  const { tasks, subtasks, loading, error, staleTaskCount, setIncludeStale, includeStale, createTask, refresh, cleanupStaleTasks, updateTask } = useTasks(10000);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCleaningUp, setIsCleaningUp] = useState(false);
+  const [cleanupResult, setCleanupResult] = useState<{ success: boolean; message: string } | null>(null);
 
   const getPriorityDivineMark = (priority: string) => {
     switch (priority) {
@@ -167,9 +184,104 @@ export default function TasksPage() {
     return tasks.filter(task => task.status === columnId);
   };
 
+  const handleCleanupStale = async () => {
+    if (!confirm('This will permanently delete stale tasks (test tasks older than 7 days or stuck tasks). Continue?')) {
+      return;
+    }
+    setIsCleaningUp(true);
+    setCleanupResult(null);
+    try {
+      const result = await cleanupStaleTasks();
+      setCleanupResult({
+        success: result.success,
+        message: result.message || (result.success ? `Cleaned up ${result.count} stale task(s)` : 'Cleanup failed'),
+      });
+      // Clear result after 5 seconds
+      setTimeout(() => setCleanupResult(null), 5000);
+    } catch (err) {
+      setCleanupResult({
+        success: false,
+        message: err instanceof Error ? err.message : 'Cleanup failed',
+      });
+    } finally {
+      setIsCleaningUp(false);
+    }
+  };
+
+  // Valid transitions for the 6-stage divine workflow
+  const validTransitions: Record<Task['status'], Task['status'][]> = {
+    inbox: ['assigned', 'in_progress'],
+    assigned: ['in_progress', 'inbox'],
+    in_progress: ['testing', 'assigned'],
+    testing: ['review', 'in_progress'],
+    review: ['done', 'testing', 'in_progress'],
+    done: ['review'],
+  };
+
+  // Stage display names for transitions
+  const stageNames: Record<Task['status'], string> = {
+    inbox: 'Offerings',
+    assigned: 'Blessed',
+    in_progress: 'Forging',
+    testing: 'Trials',
+    review: 'Judgment',
+    done: 'Ascended',
+  };
+
+  const [transitionError, setTransitionError] = useState<string | null>(null);
+
+  const handleStatusTransition = async (task: Task, newStatus: Task['status']) => {
+    setTransitionError(null);
+    const allowed = validTransitions[task.status];
+
+    if (!allowed.includes(newStatus)) {
+      setTransitionError(`Cannot move from ${stageNames[task.status]} to ${stageNames[newStatus]}`);
+      setTimeout(() => setTransitionError(null), 5000);
+      return;
+    }
+
+    const success = await updateTask(task.id, {
+      status: newStatus,
+      oldStatus: task.status,
+    });
+
+    if (!success) {
+      setTransitionError('Failed to update task status. Check console for details.');
+      setTimeout(() => setTransitionError(null), 5000);
+    }
+  };
+
+  // Get transition buttons for a task
+  const getTransitionButtons = (task: Task) => {
+    const allowed = validTransitions[task.status];
+    return allowed.map(targetStatus => ({
+      target: targetStatus,
+      label: stageNames[targetStatus],
+      icon: targetStatus === 'done' ? '👑' :
+            targetStatus === 'review' ? '🦉' :
+            targetStatus === 'testing' ? '⚔️' :
+            targetStatus === 'in_progress' ? '🔥' :
+            targetStatus === 'assigned' ? '✨' :
+            targetStatus === 'inbox' ? '🏺' : '→',
+    }));
+  };
+
   const handleNewTask = async (agentId: string, prompt: string, project: string | null) => {
     setIsSubmitting(true);
     try {
+      // Validate project path before sending
+      if (!project || !project.trim()) {
+        alert('Project path is required. All tasks must target a specific project.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (!project.startsWith('/data/repos/')) {
+        alert('Project path must be under /data/repos/');
+        setIsSubmitting(false);
+        return;
+      }
+
       const result = await createTask({
         title: prompt.slice(0, 100) + (prompt.length > 100 ? '...' : ''),
         description: prompt,
@@ -180,12 +292,19 @@ export default function TasksPage() {
 
       if (result.success) {
         setIsModalOpen(false);
-        // If Zeus was assigned, the backend will auto-orchestrate
+        // Show orchestration feedback if Zeus was assigned
         if (agentId.toLowerCase() === 'zeus') {
-          console.log('⚡ Zeus is analyzing and orchestrating subtasks...');
+          const subtaskCount = result.task?.metadata?.subtaskCount;
+          console.log(`⚡ Zeus orchestrated ${subtaskCount || 'multiple'} subtasks`);
         }
       } else {
-        alert(result.message || 'Failed to create task');
+        // Enhanced error display
+        const errorMsg = result.message || 'Failed to create task';
+        if (errorMsg.includes('Project path')) {
+          alert(`📁 Project Path Error: ${errorMsg}`);
+        } else {
+          alert(errorMsg);
+        }
       }
     } catch (err) {
       alert('Error creating task: ' + (err instanceof Error ? err.message : 'Unknown error'));
@@ -253,7 +372,42 @@ export default function TasksPage() {
         </div>
         
         <div className="flex items-center gap-4">
-          <button 
+          {staleTaskCount > 0 && (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIncludeStale(!includeStale)}
+                className={`px-3 py-2 rounded-lg border transition-all text-sm flex items-center gap-2 ${
+                  includeStale
+                    ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                    : 'bg-stone-500/10 border-stone-500/30 text-stone-400 hover:bg-stone-500/20'
+                }`}
+                title={includeStale ? 'Hide stale tasks' : 'Show stale tasks'}
+              >
+                <span>🕸️</span>
+                <span>{staleTaskCount} stale</span>
+              </button>
+              <button
+                onClick={handleCleanupStale}
+                disabled={isCleaningUp}
+                className="px-3 py-2 rounded-lg border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20 transition-all text-sm flex items-center gap-2 disabled:opacity-50"
+                title="Clean up stale tasks"
+              >
+                {isCleaningUp ? '⏳' : '🗑️'}
+                <span>Cleanup</span>
+              </button>
+            </div>
+          )}
+          {cleanupResult && (
+            <div className={`px-3 py-1 rounded text-sm ${cleanupResult.success ? 'text-emerald-400' : 'text-red-400'}`}>
+              {cleanupResult.message}
+            </div>
+          )}
+          {transitionError && (
+            <div className="px-3 py-1 rounded text-sm text-amber-400 bg-amber-500/10 border border-amber-500/20">
+              ⚠️ {transitionError}
+            </div>
+          )}
+          <button
             onClick={refresh}
             disabled={loading}
             className="p-3 rounded-full bg-[rgba(212,175,55,0.1)] border border-[rgba(212,175,55,0.3)] text-[#D4AF37] hover:bg-[rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all disabled:opacity-50"
@@ -261,7 +415,7 @@ export default function TasksPage() {
           >
             {loading ? '⏳' : '🔄'}
           </button>
-          <button 
+          <button
             onClick={() => setIsModalOpen(true)}
             className="px-6 py-3 bg-gradient-to-r from-[#B8941F] via-[#D4AF37] to-[#B8941F] text-[#0D1117] font-bold rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 divine-heading tracking-wider flex items-center gap-2"
           >
@@ -326,76 +480,145 @@ export default function TasksPage() {
                 const status = statusConfig[task.status];
                 const taskSubtasks = subtasks[task.id] || [];
                 
+                const taskStage = statusConfig[task.status]?.stage || task.status;
+
                 return (
                   <div
                     key={task.id}
                     className="relative bg-gradient-to-br from-[rgba(26,31,46,0.95)] to-[rgba(13,17,23,0.98)] p-4 rounded-lg border border-[rgba(212,175,55,0.15)] hover:border-[rgba(212,175,55,0.4)] transition-all duration-300 cursor-pointer group hover:shadow-[0_0_20px_rgba(212,175,55,0.15)]"
                     style={{ animationDelay: `${index * 0.05}s` }}
                   >
+                    {/* Stage indicator ribbon */}
+                    <div className="absolute top-0 left-0 w-1 h-full rounded-l-lg"
+                      style={{
+                        background: column.color.replace('border-', '').includes('stone') ? '#78716c' :
+                                   column.color.replace('border-', '').includes('blue') ? '#60a5fa' :
+                                   column.color.replace('border-', '').includes('orange') ? '#f97316' :
+                                   column.color.replace('border-', '').includes('amber') ? '#f59e0b' :
+                                   column.color.replace('border-', '').includes('emerald') ? '#10b981' : '#D4AF37'
+                      }}
+                    />
+
                     {/* Priority indicator */}
                     <div className={`absolute top-0 right-0 w-16 h-16 overflow-hidden rounded-tr-lg pointer-events-none`}>
                       <div className={`absolute top-2 right-2 w-3 h-3 rounded-full ${priority.color}`} />
                     </div>
-                    
-                    <div className="flex items-start justify-between mb-3 pr-4">
+
+                    <div className="flex items-start justify-between mb-3 pr-4 pl-2">
                       <div className="min-w-0">
                         <h3 className="font-semibold text-[#F5F1E8] group-hover:text-[#D4AF37] transition-colors leading-tight">
                           {task.title}
                         </h3>
                         <p className="mt-1 text-[11px] text-[#A09080] leading-relaxed">
-                          {formatAgentName(task.assignee)} • {formatRuntime(task)} • {status.label}
+                          {formatAgentName(task.assignee)} • {formatRuntime(task)} • <span className="text-[#B8941F]">{taskStage}</span>
                         </p>
                       </div>
                     </div>
-                    
+
                     {task.description && !task.description.startsWith('Channel:') && (
-                      <p className="text-xs text-[#A09080] mb-3 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#A09080] mb-3 line-clamp-2 leading-relaxed pl-2">
                         {task.description}
                       </p>
                     )}
 
-                    {/* Project Path */}
-                    {task.metadata?.project && (
-                      <div className="mb-3 flex items-center gap-1.5 text-[10px] text-[#4A9B9B] bg-[rgba(74,155,155,0.1)] px-2 py-1 rounded border border-[rgba(74,155,155,0.2)]">
+                    {/* Project Path - Enforced */}
+                    {task.metadata?.project ? (
+                      <div className="mb-3 flex items-center gap-1.5 text-[10px] text-[#4A9B9B] bg-[rgba(74,155,155,0.1)] px-2 py-1 rounded border border-[rgba(74,155,155,0.2)] ml-2">
                         <span>📁</span>
-                        <span className="truncate font-mono">{task.metadata.project}</span>
+                        <span className="truncate font-mono" title={task.metadata.project}>{task.metadata.project}</span>
+                      </div>
+                    ) : (
+                      <div className="mb-3 flex items-center gap-1.5 text-[10px] text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20 ml-2">
+                        <span>⚠️</span>
+                        <span className="truncate">No project path</span>
+                      </div>
+                    )}
+
+                    {/* Orchestration Indicator */}
+                    {task.metadata?.orchestrated && (
+                      <div className="mb-3 flex items-center gap-1.5 text-[10px] text-[#D4AF37] bg-[rgba(212,175,55,0.1)] px-2 py-1 rounded border border-[rgba(212,175,55,0.2)] ml-2">
+                        <span>⚡</span>
+                        <span>Orchestrated by {task.metadata.orchestrationType === 'zeus' ? 'Zeus' : 'System'}</span>
+                        {task.metadata.subtaskCount !== undefined && (
+                          <span className="ml-auto text-[#8B7355]">({task.metadata.subtaskCount} subtasks)</span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Transition History - Last 2 transitions */}
+                    {task.metadata?.transitionHistory && task.metadata.transitionHistory.length > 0 && (
+                      <div className="mb-3 p-2 bg-[rgba(139,115,85,0.05)] rounded border border-[rgba(139,115,85,0.1)] ml-2">
+                        <p className="text-[10px] text-[#8B7355] mb-1 uppercase tracking-wider">Journey</p>
+                        <div className="space-y-1">
+                          {(task.metadata.transitionHistory as Array<{from: string; to: string; at: string; by?: string}>).slice(-2).map((t, i) => (
+                            <div key={i} className="flex items-center gap-1.5 text-[9px]">
+                              <span className="text-[#6B5B4F]">{statusConfig[t.from as Task['status']]?.stage || t.from}</span>
+                              <span className="text-[#4A9B9B]">→</span>
+                              <span className="text-[#B8941F]">{statusConfig[t.to as Task['status']]?.stage || t.to}</span>
+                              <span className="ml-auto text-[#6B5B4F]">{formatDate(t.at)}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
 
                     {/* Subtasks indicator */}
                     {taskSubtasks.length > 0 && (
-                      <div className="mb-3 p-2 bg-[rgba(212,175,55,0.05)] rounded border border-[rgba(212,175,55,0.1)]">
+                      <div className="mb-3 p-2 bg-[rgba(212,175,55,0.05)] rounded border border-[rgba(212,175,55,0.1)] ml-2">
                         <p className="text-[10px] text-[#B8941F] mb-1">⚡ {taskSubtasks.length} Subtask{taskSubtasks.length > 1 ? 's' : ''}</p>
-                        {taskSubtasks.map(st => (
+                        {taskSubtasks.slice(0, 3).map(st => (
                           <div key={st.id} className="flex items-center gap-2 text-[10px] text-[#8B7355]">
-                            <span>{st.status === 'in_progress' ? '⏳' : st.status === 'completed' ? '✅' : '⭕'}</span>
+                            <span>{st.status === 'in_progress' ? '⏳' : st.status === 'completed' ? '✅' : st.status === 'failed' ? '❌' : '⭕'}</span>
                             <span className="truncate">{st.title}</span>
                           </div>
                         ))}
+                        {taskSubtasks.length > 3 && (
+                          <div className="text-[9px] text-[#6B5B4F] mt-1">+{taskSubtasks.length - 3} more...</div>
+                        )}
                       </div>
                     )}
-                    
+
                     {/* Divine Assignment */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between pl-2">
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-[#D4AF37] bg-[rgba(212,175,55,0.1)] px-2 py-1 rounded-full border border-[rgba(212,175,55,0.2)]">
                           {getAgentEmoji(task.assignee)} {formatAgentName(task.assignee)}
                         </span>
-                        <span className={`text-[10px] uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${status.className}`}>
+                        <span className={`text-[10px] uppercase tracking-[0.15em] px-2 py-1 rounded-full border ${status.className}`}>
                           {status.label}
                         </span>
                       </div>
-                      
+
                       {/* Priority badge */}
                       <span className="text-[9px] text-[#A09080] uppercase tracking-wider flex items-center gap-1">
                         {priority.icon} {task.priority}
                       </span>
                     </div>
-                    
-                    <p className="text-[10px] text-[#6B5B4F] mt-3 pt-2 border-t border-[rgba(139,115,85,0.2)] tracking-wide">
+
+                    <p className="text-[10px] text-[#6B5B4F] mt-3 pt-2 border-t border-[rgba(139,115,85,0.2)] tracking-wide pl-2">
                       Created {formatDate(task.createdAt)}
+                      {task.metadata?.startedAt && task.status !== 'done' && ` • Started ${formatDate(task.metadata.startedAt)}`}
+                      {task.metadata?.completedAt && task.status === 'done' && ` • Ascended ${formatDate(task.metadata.completedAt)}`}
                     </p>
-                    
+
+                    {/* Transition Actions */}
+                    <div className="mt-3 pt-3 border-t border-[rgba(139,115,85,0.2)] pl-2">
+                      <p className="text-[10px] text-[#6B5B4F] mb-2 uppercase tracking-wider">Advance to</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {getTransitionButtons(task).map(btn => (
+                          <button
+                            key={btn.target}
+                            onClick={() => handleStatusTransition(task, btn.target)}
+                            className="px-2 py-1 text-[9px] rounded bg-[rgba(212,175,55,0.1)] text-[#B8941F] hover:bg-[rgba(212,175,55,0.2)] border border-[rgba(212,175,55,0.2)] transition-all flex items-center gap-1"
+                            title={`Move to ${btn.label}`}
+                          >
+                            <span>{btn.icon}</span>
+                            <span>{btn.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     {/* Hover divine glow */}
                     <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                       style={{

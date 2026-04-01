@@ -2,33 +2,51 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Sparkles, Sword, Shield, Zap, Brain } from 'lucide-react';
-import { agents, getAgentById } from '@/lib/agents-data';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Sparkles,
+  Sword,
+  Brain,
+} from 'lucide-react';
+import { getAgentById, pantheonRoster } from '@/lib/agents-data';
 import { AgentStats } from '@/components/pantheon/AgentStats';
+import { AgentArtwork } from '@/components/pantheon/AgentArtwork';
+import { AgentPortrait } from '@/components/pantheon/AgentPortrait';
 
 export default function AgentProfilePage() {
   const params = useParams();
   const router = useRouter();
   const agentId = params.agentId as string;
-  
+
   const agent = getAgentById(agentId);
-  const currentIndex = agents.findIndex(a => a.id === agentId);
-  const prevAgent = currentIndex > 0 ? agents[currentIndex - 1] : agents[agents.length - 1];
-  const nextAgent = currentIndex < agents.length - 1 ? agents[currentIndex + 1] : agents[0];
+  const currentIndex = pantheonRoster.findIndex((a) => a.id === agentId);
+  const prevAgent =
+    currentIndex > 0
+      ? pantheonRoster[currentIndex - 1]
+      : pantheonRoster[pantheonRoster.length - 1];
+  const nextAgent =
+    currentIndex < pantheonRoster.length - 1
+      ? pantheonRoster[currentIndex + 1]
+      : pantheonRoster[0];
+
+  const relatedAgents = agent
+    ? pantheonRoster
+        .filter((a) => a.pantheon === agent.pantheon && a.id !== agent.id)
+        .slice(0, 3)
+    : [];
 
   if (!agent) {
     return (
-      <div className="min-h-screen marble-dark flex items-center justify-center">
+      <div className="min-h-screen marble-dark flex items-center justify-center relative">
         <div className="text-center">
-          <div className="text-6xl mb-4">⚡</div>
-          <h1 className="text-2xl font-bold text-[#F4E4A6] mb-2">Agent Not Found</h1>
-          <p className="text-gray-400 mb-6">This divine being does not exist in the pantheon.</p>
+          <h1 className="font-cinzel text-4xl text-gold-gradient mb-4">
+            Agent Not Found
+          </h1>
           <Link
             href="/dashboard/pantheon"
-            className="px-6 py-3 bg-[#D4AF37]/20 border border-[#D4AF37]/50 rounded-lg
-                     text-[#D4AF37] hover:bg-[#D4AF37]/30 transition-colors inline-flex items-center gap-2"
+            className="px-6 py-3 bg-gold/20 text-gold border border-gold/50 rounded-lg font-cinzel inline-flex items-center gap-2 hover:bg-gold/30 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Return to Pantheon
@@ -38,189 +56,152 @@ export default function AgentProfilePage() {
     );
   }
 
-  const getPantheonColor = (pantheon: string) => {
-    switch (pantheon) {
-      case 'Greek': return 'text-blue-400 border-blue-400/30 bg-blue-400/10';
-      case 'Roman': return 'text-red-400 border-red-400/30 bg-red-400/10';
-      case 'Norse': return 'text-cyan-400 border-cyan-400/30 bg-cyan-400/10';
-      case 'Egyptian': return 'text-yellow-400 border-yellow-400/30 bg-yellow-400/10';
-      case 'Literary': return 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10';
-      default: return 'text-gray-400 border-gray-400/30 bg-gray-400/10';
-    }
-  };
-
-  const getPantheonGradient = (pantheon: string) => {
-    switch (pantheon) {
-      case 'Greek': return 'from-blue-500 via-purple-500 to-blue-500';
-      case 'Roman': return 'from-red-500 via-orange-500 to-red-500';
-      case 'Norse': return 'from-cyan-500 via-blue-500 to-cyan-500';
-      case 'Egyptian': return 'from-yellow-500 via-amber-500 to-yellow-500';
-      case 'Literary': return 'from-emerald-500 via-teal-500 to-emerald-500';
-      default: return 'from-[#D4AF37] via-[#F4E4A6] to-[#D4AF37]';
-    }
-  };
-
-  const getPantheonGlow = (pantheon: string) => {
-    switch (pantheon) {
-      case 'Greek': return 'shadow-[0_0_60px_rgba(59,130,246,0.4)]';
-      case 'Roman': return 'shadow-[0_0_60px_rgba(239,68,68,0.4)]';
-      case 'Norse': return 'shadow-[0_0_60px_rgba(6,182,212,0.4)]';
-      case 'Egyptian': return 'shadow-[0_0_60px_rgba(234,179,8,0.4)]';
-      case 'Literary': return 'shadow-[0_0_60px_rgba(16,185,129,0.4)]';
-      default: return 'shadow-[0_0_60px_rgba(212,175,55,0.4)]';
-    }
-  };
-
   return (
-    <div className="min-h-screen marble-dark pb-16">
+    <div className="min-h-screen marble-dark pb-16 relative">
+      {/* Background Effects */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -left-40 top-[18%] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0,rgba(212,175,55,0)_72%)]" />
+        <div className="absolute -right-40 bottom-[18%] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0,rgba(212,175,55,0)_72%)]" />
+      </div>
+
       {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-[#0D1117]/90 backdrop-blur-md border-b border-[#D4AF37]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link
-              href="/dashboard/pantheon"
-              className="flex items-center gap-2 text-gray-400 hover:text-[#D4AF37] transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="text-sm">Back to Pantheon</span>
-            </Link>
+      <nav className="sticky top-0 z-50 border-b border-yellow-400/10 bg-[linear-gradient(180deg,rgba(6,8,12,0.94),rgba(6,8,12,0.78))] backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-yellow-300/12 bg-[linear-gradient(145deg,rgba(14,18,24,0.88),rgba(9,11,16,0.78))] px-4 py-3 shadow-[0_18px_50px_rgba(0,0,0,0.32)] sm:px-5">
+            <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-yellow-100/35 to-transparent" />
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <Link
-                href={`/dashboard/pantheon/${prevAgent.id}`}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-[#1a1f2e] border border-[#D4AF37]/20
-                         text-gray-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/50 transition-colors"
+                href="/dashboard/pantheon"
+                className="group inline-flex w-fit items-center gap-3 rounded-full pr-2 text-left font-inter transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E14]"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <span className="hidden sm:inline text-sm">{prevAgent.name}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-yellow-300/14 bg-white/[0.03] text-gray-300 transition-all duration-200 group-hover:border-yellow-300/30 group-hover:bg-gold/10 group-hover:text-gold">
+                  <ArrowLeft className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] uppercase tracking-[0.28em] text-gold/55">
+                    Pantheon
+                  </span>
+                  <span className="block text-sm text-gray-200 transition-colors duration-200 group-hover:text-gold">
+                    Back to Pantheon
+                  </span>
+                </span>
               </Link>
 
-              <span className="text-sm text-gray-500 px-2">
-                {currentIndex + 1} / {agents.length}
-              </span>
+              <div className="flex items-center justify-end">
+                <div className="flex w-full items-center justify-between gap-1 rounded-full border border-yellow-300/12 bg-black/20 p-1.5 shadow-[inset_0_1px_0_rgba(255,248,214,0.04)] sm:w-auto sm:gap-1.5">
+                  <Link
+                    href={`/dashboard/pantheon/${prevAgent.id}`}
+                    aria-label={`Previous agent: ${prevAgent.name}`}
+                    className="group inline-flex h-11 items-center gap-2 rounded-full px-3 text-gray-300 transition-all duration-200 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E14] sm:px-4"
+                  >
+                    <ArrowLeft className="h-4 w-4 shrink-0" />
+                    <span className="hidden max-w-[8rem] truncate text-sm font-inter sm:inline">
+                      {prevAgent.name}
+                    </span>
+                  </Link>
 
-              <Link
-                href={`/dashboard/pantheon/${nextAgent.id}`}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-[#1a1f2e] border border-[#D4AF37]/20
-                         text-gray-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/50 transition-colors"
-              >
-                <span className="hidden sm:inline text-sm">{nextAgent.name}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                  <div className="flex h-11 min-w-[4.9rem] shrink-0 flex-col items-center justify-center rounded-full border border-yellow-300/10 bg-white/[0.03] px-3 text-center">
+                    <span className="text-[9px] uppercase tracking-[0.24em] text-gold/45">
+                      Agent
+                    </span>
+                    <span className="text-sm font-medium text-[#F3E2B0]">
+                      {currentIndex + 1}
+                      <span className="px-1.5 text-gold/40">/</span>
+                      {pantheonRoster.length}
+                    </span>
+                  </div>
+
+                  <Link
+                    href={`/dashboard/pantheon/${nextAgent.id}`}
+                    aria-label={`Next agent: ${nextAgent.name}`}
+                    className="group inline-flex h-11 items-center gap-2 rounded-full px-3 text-gray-300 transition-all duration-200 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E14] sm:px-4"
+                  >
+                    <span className="hidden max-w-[8rem] truncate text-sm font-inter sm:inline">
+                      {nextAgent.name}
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Hero Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
-          {/* Sigil Section - Top Center */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex flex-col items-center"
-          >
-            <div className="relative">
-              {/* Outer Rotating Glow Ring */}
-              <motion.div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: `conic-gradient(from 0deg, transparent, ${
-                    agent.pantheon === 'Greek' ? '#3b82f6' :
-                    agent.pantheon === 'Roman' ? '#ef4444' :
-                    agent.pantheon === 'Norse' ? '#06b6d4' :
-                    agent.pantheon === 'Egyptian' ? '#eab308' :
-                    agent.pantheon === 'Literary' ? '#10b981' : '#D4AF37'
-                  }, transparent)`,
-                  filter: 'blur(20px)',
-                }}
-                animate={{ rotate: 360 }}
-                transition={{ 
-                  duration: 8, 
-                  repeat: Infinity, 
-                  ease: "linear" 
-                }}
-              />
+        <section className="mb-12">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, ease: [0.175, 0.885, 0.32, 1.275] }}
+              className="relative"
+            >
+              <div className="relative mx-auto max-w-[42rem]">
+                <div className="absolute inset-4 rounded-[2.5rem] bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.18),rgba(6,6,12,0.08)_52%,transparent_72%)] blur-2xl" />
+                <div className="relative overflow-hidden rounded-[2.5rem] border border-yellow-300/14 bg-[linear-gradient(180deg,rgba(18,16,12,0.92),rgba(6,6,12,0.98))] p-3 shadow-[0_32px_90px_rgba(0,0,0,0.5)] sm:p-4">
+                  <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-yellow-100/45 to-transparent" />
+                  <AgentPortrait
+                    agent={agent}
+                    variant="hero"
+                    priority
+                    className="border-yellow-300/12 shadow-[inset_0_1px_0_rgba(255,248,214,0.08)]"
+                  />
+                </div>
 
-              {/* Middle Rotating Ring */}
-              <motion.div
-                className={`absolute -inset-4 rounded-full bg-gradient-to-r ${getPantheonGradient(agent.pantheon)} opacity-30`}
-                style={{ filter: 'blur(10px)' }}
-                animate={{ rotate: -360 }}
-                transition={{ 
-                  duration: 12, 
-                  repeat: Infinity, 
-                  ease: "linear" 
-                }}
-              />
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  className="absolute bottom-5 right-5 w-[8.75rem] sm:bottom-6 sm:right-6 sm:w-[10.5rem] lg:w-[11.5rem]"
+                >
+                  <div className="rounded-[1.8rem] border border-yellow-300/18 bg-[linear-gradient(180deg,rgba(11,11,18,0.94),rgba(6,6,12,0.9))] p-3 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-4">
+                    <p className="mb-2 text-center text-[10px] uppercase tracking-[0.3em] text-gold/60">
+                      Divine Sigil
+                    </p>
+                    <AgentArtwork
+                      agent={agent}
+                      variant="hero"
+                      className="mx-auto max-w-[8rem] sm:max-w-[9rem]"
+                      priority
+                    />
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
 
-              {/* Inner Static Glow */}
-              <div className={`absolute -inset-2 rounded-full ${getPantheonGlow(agent.pantheon)} blur-xl opacity-60`} />
-              
-              {/* Sigil Container */}
-              <div className={`
-                relative w-[200px] h-[200px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px]
-                rounded-full overflow-hidden
-                border-4 border-[#D4AF37]/50
-                ${getPantheonGlow(agent.pantheon)}
-                bg-[#0D1117]
-              `}>
-                <Image
-                  src={agent.sigil}
-                  alt={agent.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-                
-                {/* Subtle overlay for depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117]/30 via-transparent to-transparent" />
+            <motion.div
+              initial={{ x: 50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="pt-1"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-5xl">{agent.emoji}</span>
+                <span className="px-3 py-1 bg-gold/10 border border-gold/30 text-gold text-sm font-inter">
+                  {agent.pantheon}
+                </span>
               </div>
 
-              {/* Floating Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2"
-              >
-                <div className="flex items-center gap-3 px-6 py-3 bg-[#1a1f2e] border border-[#D4AF37]/30 rounded-full shadow-lg">
-                  <span className="text-2xl">{agent.emoji}</span>
-                  <div className={`px-3 py-1 rounded-full border text-xs font-medium ${getPantheonColor(agent.pantheon)}`}>
-                    {agent.pantheon}
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Info Section */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center"
-          >
-            <div className="text-center lg:text-left">
-              <p className="text-[#B8941F] text-sm uppercase tracking-[0.2em] mb-2">
+              <p className="text-gold/80 font-cinzel text-sm uppercase tracking-[0.2em] mb-2">
                 {agent.domain}
               </p>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gold-gradient mb-2">
+
+              <h1 className="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient mb-2">
                 {agent.name}
               </h1>
-              
-              <p className="text-xl text-[#D4AF37]/80 mb-4">
-                {agent.title}
-              </p>
-              
-              <p className="text-lg text-gray-400 italic mb-6">
-                "{agent.tagline}"
+
+              <p className="font-cinzel text-xl text-gold/80 mb-2">
+                {agent.tagline}
               </p>
 
-              <p className="text-gray-300 leading-relaxed mb-8">
+              <p className="text-gray-400 font-inter text-lg mb-6">
+                {agent.title}
+              </p>
+
+              <p className="text-gray-300 font-inter leading-relaxed mb-8">
                 {agent.description}
               </p>
 
@@ -228,8 +209,10 @@ export default function AgentProfilePage() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => router.push(`/dashboard/tasks/create?agent=${agent.id}`)}
-                className="w-full lg:w-auto px-8 py-4 bg-gradient-to-r from-[#D4AF37] to-[#B8941F] 
+                onClick={() =>
+                  router.push(`/dashboard/tasks/create?agent=${agent.id}`)
+                }
+                className="w-full lg:w-auto px-8 py-4 bg-gradient-to-r from-gold to-gold-dark
                          rounded-xl text-[#0D1117] font-bold text-lg
                          shadow-[0_0_30px_rgba(212,175,55,0.3)]
                          hover:shadow-[0_0_50px_rgba(212,175,55,0.5)]
@@ -239,9 +222,25 @@ export default function AgentProfilePage() {
                 <Sparkles className="w-5 h-5" />
                 Summon {agent.name}
               </motion.button>
-            </div>
-          </motion.div>
-        </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.35 }}
+                className="mt-8"
+              >
+                <div className="rounded-[1.8rem] border border-yellow-400/10 bg-[linear-gradient(180deg,rgba(10,10,18,0.82),rgba(8,8,12,0.96))] p-4 shadow-[0_22px_50px_rgba(0,0,0,0.34)]">
+                  <AgentPortrait
+                    agent={agent}
+                    variant="ribbon"
+                    priority
+                    className="border-yellow-400/15"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
 
         {/* Stats & Abilities Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -250,13 +249,15 @@ export default function AgentProfilePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="bg-[#1a1f2e]/80 backdrop-blur-sm border border-[#D4AF37]/20 rounded-2xl p-6"
+            className="bg-[#0a0a12]/80 backdrop-blur-sm border border-yellow-400/10 rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-[#D4AF37]/10">
-                <Zap className="w-6 h-6 text-[#D4AF37]" />
+              <div className="p-2 rounded-lg bg-gold/10">
+                <Sword className="w-6 h-6 text-gold" />
               </div>
-              <h2 className="text-xl font-bold text-[#F4E4A6]">Divine Attributes</h2>
+              <h2 className="font-cinzel text-xl font-bold text-white">
+                Divine Attributes
+              </h2>
             </div>
 
             <AgentStats stats={agent.stats} />
@@ -267,27 +268,31 @@ export default function AgentProfilePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="bg-[#1a1f2e]/80 backdrop-blur-sm border border-[#D4AF37]/20 rounded-2xl p-6"
+            className="bg-[#0a0a12]/80 backdrop-blur-sm border border-yellow-400/10 rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-[#D4AF37]/10">
-                <Sword className="w-6 h-6 text-[#D4AF37]" />
+              <div className="p-2 rounded-lg bg-gold/10">
+                <Sparkles className="w-6 h-6 text-gold" />
               </div>
-              <h2 className="text-xl font-bold text-[#F4E4A6]">Divine Abilities</h2>
+              <h2 className="font-cinzel text-xl font-bold text-white">
+                Divine Abilities
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {agent.abilities.map((ability, index) => (
                 <motion.div
                   key={ability}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 + index * 0.1 }}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-[#0D1117] border border-[#D4AF37]/10
-                           hover:border-[#D4AF37]/30 transition-colors"
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  className="marble-card p-4 text-center group cursor-default"
                 >
-                  <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-                  <span className="text-gray-300">{ability}</span>
+                  <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors">
+                    <Sparkles className="w-5 h-5 text-gold" />
+                  </div>
+                  <span className="text-sm text-gray-300 font-inter">{ability}</span>
                 </motion.div>
               ))}
             </div>
@@ -295,60 +300,96 @@ export default function AgentProfilePage() {
         </div>
 
         {/* Ancient Lore Section */}
-        <motion.div
+        <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-8 bg-[#1a1f2e]/80 backdrop-blur-sm border border-[#D4AF37]/20 rounded-2xl p-6 md:p-8"
+          className="mt-8 bg-[#0a0a12]/80 backdrop-blur-sm border border-yellow-400/10 rounded-2xl p-6 md:p-8"
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 rounded-lg bg-[#D4AF37]/10">
-              <Brain className="w-6 h-6 text-[#D4AF37]" />
+            <div className="p-2 rounded-lg bg-gold/10">
+              <Brain className="w-6 h-6 text-gold" />
             </div>
-            <h2 className="text-xl font-bold text-[#F4E4A6]">Ancient Lore</h2>
+            <h2 className="font-cinzel text-xl font-bold text-white">
+              Ancient Lore
+            </h2>
           </div>
 
-          <div className="prose prose-invert prose-lg max-w-none">
+          <div className="prose prose-invert prose-lg max-w-none font-inter">
             {agent.lore.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-gray-300 leading-relaxed mb-4">
+              <p key={index} className="text-gray-300 leading-relaxed mb-6">
                 {paragraph}
               </p>
             ))}
           </div>
-        </motion.div>
+        </motion.section>
 
-        {/* Kindred Spirits (if any) */}
-        {agent.kindredSpirits && agent.kindredSpirits.length > 0 && (
-          <motion.div
+        {/* Related Agents */}
+        {relatedAgents.length > 0 && (
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
             className="mt-8"
           >
-            <h3 className="text-lg font-bold text-[#F4E4A6] mb-4 flex items-center gap-2">
-              <Shield className="w-5 h-5 text-[#D4AF37]" />
-              Kindred Spirits
+            <h3 className="font-cinzel text-xl font-bold text-gold-gradient mb-6 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-gold" />
+              Kindred Spirits of {agent.pantheon}
             </h3>
-            
-            <div className="flex flex-wrap gap-3">
-              {agent.kindredSpirits.map(spiritId => {
-                const spirit = getAgentById(spiritId);
-                if (!spirit) return null;
-                return (
-                  <Link
-                    key={spiritId}
-                    href={`/dashboard/pantheon/${spiritId}`}
-                    className="flex items-center gap-2 px-4 py-2 bg-[#1a1f2e] border border-[#D4AF37]/20 
-                             rounded-lg hover:border-[#D4AF37]/50 transition-colors"
-                  >
-                    <span>{spirit.emoji}</span>
-                    <span className="text-gray-300">{spirit.name}</span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {relatedAgents.map((related, i) => (
+                <motion.div
+                  key={related.id}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.8 + i * 0.1 }}
+                >
+                  <Link href={`/dashboard/pantheon/${related.id}`}>
+                    <motion.div
+                      whileHover={{ scale: 1.03 }}
+                      className="group h-full rounded-[1.75rem] border border-yellow-400/10 bg-[linear-gradient(160deg,rgba(10,10,18,0.92),rgba(20,22,34,0.88))] p-4 text-center cursor-pointer shadow-[0_18px_40px_rgba(0,0,0,0.38)]"
+                    >
+                      <div className="mb-3 rounded-[1.5rem] border border-yellow-400/10 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12),rgba(10,10,18,0.96)_72%)] px-3 py-4">
+                        <AgentArtwork
+                          agent={related}
+                          variant="grid"
+                          className="mx-auto aspect-square w-full max-w-[9rem]"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-center gap-2">
+                        <span>{related.emoji}</span>
+                        <h4 className="font-cinzel font-bold text-white group-hover:text-gold transition-colors">
+                          {related.name}
+                        </h4>
+                      </div>
+                      <p className="mt-2 text-sm text-gold/80 font-inter">
+                        {related.title}
+                      </p>
+                    </motion.div>
                   </Link>
-                );
-              })}
+                </motion.div>
+              ))}
             </div>
-          </motion.div>
+          </motion.section>
         )}
+
+        {/* Footer Navigation */}
+        <footer className="mt-12 border-t border-yellow-400/20 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <Link
+              href="/dashboard/pantheon"
+              className="px-6 py-3 border border-gold/50 text-gold font-cinzel font-semibold hover:bg-gold/10 transition-colors rounded-lg"
+            >
+              Browse All Agents
+            </Link>
+
+            <span className="text-gray-500 font-inter text-sm">
+              {agent.name} — {agent.title}
+            </span>
+          </div>
+        </footer>
       </div>
     </div>
   );

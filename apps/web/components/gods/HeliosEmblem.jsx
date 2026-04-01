@@ -1,4 +1,4 @@
-import heliosSigil from '/sigils/helios.png';
+const heliosSigil = '/sigils/helios.png';
 export default function HeliosEmblem() {
   return (
     <div className="emblem-card card-helios">

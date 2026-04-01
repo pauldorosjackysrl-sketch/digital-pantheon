@@ -1,4 +1,4 @@
-import lokiSigil from '/sigils/loki.png';
+const lokiSigil = '/sigils/loki.png';
 export default function LokiEmblem() {
   return (
     <div className="emblem-card card-loki">

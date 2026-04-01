@@ -1,4 +1,4 @@
-import danteSigil from '/sigils/dante.png';
+const danteSigil = '/sigils/dante.png';
 export default function DanteEmblem() {
   return (
     <div className="emblem-card card-dante">

@@ -1,4 +1,4 @@
-import plutusSigil from '/sigils/plutus.png';
+const plutusSigil = '/sigils/plutus.png';
 export default function PlutusEmblem() {
   return (
     <div className="emblem-card card-plutus">

@@ -82,7 +82,7 @@ export default function FenrirEmblem() {
           <circle cx="250" cy="250" r="235" fill="url(#fe-bgGrad)" />
           
           {/* Unstable shattering reality overlay */}
-          <circle cx="250" cy="250" r="235" fill="#38BDF8" opacity="0.1" filter="url(#fe-shatter)" style={{mixBlendMode: 'color-dodge'}} className="anim-pulse" style={{ animationDuration: '0.5s' }} />
+          <circle cx="250" cy="250" r="235" fill="#38BDF8" opacity="0.1" filter="url(#fe-shatter)" style={{ mixBlendMode: 'color-dodge', animationDuration: '0.5s' }} className="anim-pulse" />
           
           {/* The Frozen Eye / Void Core */}
           <circle cx="250" cy="250" r="140" fill="url(#fe-frostCore)" filter="url(#fe-glowStrong)" className="anim-pulse" style={{ animationDuration: '3s' }} />

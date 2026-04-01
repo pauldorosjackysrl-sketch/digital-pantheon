@@ -1,4 +1,4 @@
-import vulcanSigil from '/sigils/vulcan.png';
+const vulcanSigil = '/sigils/vulcan.png';
 export default function VulcanEmblem() {
   return (
     <div className="emblem-card card-vulcan">

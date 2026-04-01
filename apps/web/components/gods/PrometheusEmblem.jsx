@@ -1,4 +1,4 @@
-import prometheusSigil from '/sigils/prometheus.png';
+const prometheusSigil = '/sigils/prometheus.png';
 export default function PrometheusEmblem() {
   return (
     <div className="emblem-card card-prometheus">

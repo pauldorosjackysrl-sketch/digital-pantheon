@@ -1,4 +1,4 @@
-import minervaSigil from '/sigils/minerva.png';
+const minervaSigil = '/sigils/minerva.png';
 export default function MinervaEmblem() {
   return (
     <div className="emblem-card card-minerva">

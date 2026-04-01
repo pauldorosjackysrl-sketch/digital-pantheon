@@ -1,4 +1,4 @@
-import aphroditeSigil from '/sigils/Aphrodite.png';
+const aphroditeSigil = '/sigils/aphrodite.png';
 export default function AphroditeEmblem() {
   return (
     <div className="emblem-card card-aphrodite">

@@ -33,10 +33,20 @@ interface AnimatedShaderHeroProps {
   subtitle?: string;
   buttons?: HeroButtons;
   className?: string;
+  contentClassName?: string;
+  children?: React.ReactNode;
+  shaderSource?: string;
+}
+
+interface AnimatedShaderCanvasProps {
+  className?: string;
+  canvasClassName?: string;
+  overlayClassName?: string;
+  shaderSource?: string;
   children?: React.ReactNode;
 }
 
-const defaultShaderSource = `#version 300 es
+export const defaultShaderSource = `#version 300 es
 precision highp float;
 out vec4 O;
 uniform vec2 resolution;
@@ -272,14 +282,13 @@ function normalizeHeadline(headline?: Headline) {
   };
 }
 
-export function AnimatedShaderHero({
-  trustBadge,
-  headline,
-  subtitle = '',
-  buttons,
+export function AnimatedShaderCanvas({
   className = '',
+  canvasClassName = '',
+  overlayClassName = '',
+  shaderSource = defaultShaderSource,
   children,
-}: AnimatedShaderHeroProps) {
+}: AnimatedShaderCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameRef = useRef<number | null>(null);
   const rendererRef = useRef<ShaderRenderer | null>(null);
@@ -303,8 +312,8 @@ export function AnimatedShaderHero({
       rendererRef.current = renderer;
 
       resize();
-      if (renderer.test(defaultShaderSource) === null) {
-        renderer.setup(defaultShaderSource);
+      if (renderer.test(shaderSource) === null) {
+        renderer.setup(shaderSource);
       }
 
       const loop = (now: number) => {
@@ -327,19 +336,47 @@ export function AnimatedShaderHero({
       console.error(error);
       return;
     }
-  }, []);
+  }, [shaderSource]);
+
+  return (
+    <div className={`relative overflow-hidden bg-black ${className}`}>
+      <canvas
+        ref={canvasRef}
+        className={`absolute inset-0 h-full w-full touch-none object-cover ${canvasClassName}`}
+      />
+      {overlayClassName ? <div className={`absolute inset-0 ${overlayClassName}`} /> : null}
+      {children}
+    </div>
+  );
+}
+
+export function AnimatedShaderHero({
+  trustBadge,
+  headline,
+  subtitle = '',
+  buttons,
+  className = '',
+  contentClassName = '',
+  children,
+  shaderSource = defaultShaderSource,
+}: AnimatedShaderHeroProps) {
 
   const badge = normalizeBadge(trustBadge);
   const heading = normalizeHeadline(headline);
 
   return (
     <section className={`relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black ${className}`}>
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none object-cover" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,185,80,0.18),transparent_40%),linear-gradient(to_bottom,rgba(0,0,0,0.15),rgba(0,0,0,0.72))]" />
+      <AnimatedShaderCanvas
+        className="absolute inset-0"
+        shaderSource={shaderSource}
+        overlayClassName="bg-[radial-gradient(circle_at_top,rgba(255,185,80,0.18),transparent_40%),linear-gradient(to_bottom,rgba(0,0,0,0.15),rgba(0,0,0,0.72))]"
+      />
 
       {children ? <div className="absolute inset-0 z-10">{children}</div> : null}
 
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center px-6 text-center text-white sm:px-8">
+      <div
+        className={`relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center px-6 text-center text-white sm:px-8 ${contentClassName}`}
+      >
         {badge ? (
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-orange-200/20 bg-orange-500/10 px-5 py-2 text-sm text-orange-100/90 backdrop-blur-md">
             {badge.icons.length > 0 ? (

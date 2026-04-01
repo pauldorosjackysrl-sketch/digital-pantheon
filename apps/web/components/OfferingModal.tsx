@@ -607,25 +607,26 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
                   </button>
                 </div>
 
-                {/* Project Selector */}
+                {/* Project Selector - Required */}
                 <div className="space-y-2">
                   <label className="block text-sm text-[#B8941F] divine-heading tracking-wider">
-                    Project Context
+                    Project Context <span className="text-red-400">*</span>
                   </label>
                   <select
                     value={selectedProject || ''}
                     onChange={(e) => setSelectedProject(e.target.value || null)}
                     className="w-full p-3 rounded-lg bg-[rgba(13,17,23,0.8)] border border-[rgba(212,175,55,0.2)] text-[#E8E4DC] focus:border-[rgba(212,175,55,0.5)] focus:outline-none transition-all"
+                    required
                   >
-                    <option value="">No specific project</option>
+                    <option value="" disabled>Select a project...</option>
                     {availableProjects.map((proj) => (
                       <option key={proj.path} value={proj.path}>
                         {proj.label}
                       </option>
                     ))}
                   </select>
-                  <p className="text-[10px] text-[#8B7355]">
-                    Select the project directory where the agent should work
+                  <p className="text-[10px] text-amber-400/80">
+                    ⚠️ Required: All tasks must target a specific project under /data/repos/
                   </p>
                 </div>
 
@@ -659,7 +660,7 @@ export function OfferingModal({ isOpen, onClose, onSubmit, agents, loading }: Of
                   </button>
                   <button
                     onClick={handleSubmit}
-                    disabled={!prompt.trim() || loading}
+                    disabled={!prompt.trim() || !selectedProject || loading}
                     className="flex-1 py-3 px-6 rounded-lg font-bold divine-heading tracking-wider transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                     style={{
                       background: `linear-gradient(135deg, ${selectedAgentData.color} 0%, ${selectedAgentData.color}dd 100%)`,

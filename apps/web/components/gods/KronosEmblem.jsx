@@ -1,4 +1,4 @@
-import kronosSigil from '/sigils/kronos.png';
+const kronosSigil = '/sigils/kronos.png';
 
 export default function KronosEmblem() {
   return (

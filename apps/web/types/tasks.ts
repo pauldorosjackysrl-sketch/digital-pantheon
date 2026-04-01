@@ -14,6 +14,10 @@ export interface Subtask {
     spawnedAgentId?: string;
     spawnedSessionId?: string;
     keyword?: string;
+    // Orchestration metadata
+    orchestrated?: boolean;
+    orchestrationType?: 'zeus' | 'auto';
+    reason?: string;
   };
 }
 
@@ -33,8 +37,52 @@ export interface Task {
     orchestrationType?: 'zeus';
     keywords?: string[];
     project?: string;
+    // Assignment/Orchestration metadata
+    assignedAt?: string;
+    assignedBy?: string;
+    spawnedSessionId?: string;
+    spawnedAgentId?: string;
+    // Conflict/Lock metadata
+    lockedFiles?: string[];
+    lockAcquiredAt?: string;
+    lockExpiresAt?: string;
+    conflictingTaskIds?: string[];
+    // Lifecycle tracking
+    startedAt?: string;
+    completedAt?: string;
+    lastTransitionAt?: string;
+    transitionHistory?: Array<{
+      from: string;
+      to: string;
+      at: string;
+      by: string;
+    }>;
+    // Execution tracking
+    executionAttempts?: number;
+    lastExecutionAt?: string;
+    lastExecutionError?: string;
+    // Orchestration metadata
+    subtaskCount?: number;
+    spawnedAgents?: string[];
+    avgConfidence?: number;
+    zeusAnalyzed?: boolean;
+    autoSpawned?: boolean;
+    keyword?: string;
+    reassignReason?: string;
+    reassignedFrom?: string;
   };
 }
+
+// Valid status transitions for workflow enforcement
+// Key: current status, Value: array of allowed next statuses
+export const validStatusTransitions: Record<Task['status'], Task['status'][]> = {
+  inbox: ['assigned', 'in_progress'],           // Can bless or start directly
+  assigned: ['in_progress', 'inbox'],           // Can forge or return to offerings
+  in_progress: ['testing', 'assigned'],         // Can send to trials or back to blessed
+  testing: ['review', 'in_progress'],           // Can pass to judgment or back to forging
+  review: ['done', 'testing', 'in_progress'],   // Can ascend, return to trials, or back to forging
+  done: ['review'],                             // Can return to judgment if issues found
+};
 
 export interface CreateTaskRequest {
   title: string;

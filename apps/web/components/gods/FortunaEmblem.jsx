@@ -1,4 +1,4 @@
-import fortunaSigil from '/sigils/fortuna.png';
+const fortunaSigil = '/sigils/fortuna.png';
 export default function FortunaEmblem() {
   return (
     <div className="emblem-card card-fortuna">
@@ -91,7 +91,7 @@ export default function FortunaEmblem() {
           <pattern id="fo-sine" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M 0 20 Q 10 0, 20 20 T 40 20" fill="none" stroke="#10B981" strokeWidth="1" opacity="0.4" />
           </pattern>
-          <circle cx="250" cy="250" r="235" fill="url(#fo-sine)" style={{mixBlendMode: 'screen'}} opacity="0.6" className="anim-pulse" style={{ animationDuration: '4s' }} />
+          <circle cx="250" cy="250" r="235" fill="url(#fo-sine)" style={{ mixBlendMode: 'screen', animationDuration: '4s' }} opacity="0.6" className="anim-pulse" />
 
           {/* The Mathematical Singularity Core */}
           <circle cx="250" cy="250" r="120" fill="url(#fo-riskCore)" filter="url(#fo-glowStrong)" className="anim-pulse" style={{ animationDuration: '3s' }} />

@@ -1,4 +1,4 @@
-import zeusSigil from '/sigils/zeus.png';
+const zeusSigil = '/sigils/zeus.png';
 
 export default function ZeusEmblem() {
     return (

@@ -1,4 +1,4 @@
-import ptahSigil from '/sigils/ptah.png';
+const ptahSigil = '/sigils/ptah.png';
 export default function PtahEmblem() {
   return (
     <div className="emblem-card card-ptah">

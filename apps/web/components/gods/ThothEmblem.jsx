@@ -1,4 +1,4 @@
-import thothSigil from '/sigils/thoth.png';
+const thothSigil = '/sigils/thoth.png';
 export default function ThothEmblem() {
   const glyphs = ["𓁹", "𓆣", "𓃀", "𓅓", "𓋹", "𓊽", "𓌂", "𓍯", "𓎛", "𓏏", "𓃭", "𓍿"];
   

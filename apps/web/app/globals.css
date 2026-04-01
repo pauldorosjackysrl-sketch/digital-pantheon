@@ -824,37 +824,47 @@ body {
 }
 
 .anim-spin {
-  animation: anim-spin 60s linear infinite;
+  transform-origin: center;
+  animation: anim-spin 40s linear infinite;
 }
 
 .anim-spin-rev {
-  animation: anim-spin-rev 45s linear infinite;
+  transform-origin: center;
+  animation: anim-spin-rev 35s linear infinite;
 }
 
 /* Pulse Animation */
 @keyframes anim-pulse {
   0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.05); }
+  50% { opacity: 0.6; transform: scale(1.05); }
 }
 
 .anim-pulse {
+  transform-origin: center;
   animation: anim-pulse 4s ease-in-out infinite;
 }
 
 /* Flicker Animation */
 @keyframes anim-flicker {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
+  0%, 100% { opacity: 1; filter: brightness(1.2); }
+  30% { opacity: 0.8; filter: brightness(0.9); }
+  35% { opacity: 0.3; filter: brightness(0.5); }
+  40% { opacity: 1; filter: brightness(1.4); }
+  42% { opacity: 0.6; filter: brightness(0.8); }
+  45% { opacity: 1; filter: brightness(1.3); }
+  80% { opacity: 0.9; filter: brightness(1); }
 }
 
 .anim-flicker {
-  animation: anim-flicker 2s ease-in-out infinite;
+  animation: anim-flicker 4s infinite;
 }
 
 /* Float Up Animation */
 @keyframes floatUp {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-100px); opacity: 0; }
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-40px) scale(1.2); opacity: 0; }
 }
 
 /* ============================================
@@ -866,198 +876,429 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(26, 31, 46, 0.6), rgba(13, 17, 23, 0.8));
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  transition: all 0.3s ease;
-}
-
-.emblem-card:hover {
-  border-color: rgba(212, 175, 55, 0.4);
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+  text-align: center;
+  gap: 1.5rem;
 }
 
 /* Avatar Container */
 .avatar-container {
   position: relative;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  overflow: hidden;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.5s ease;
+  filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.55));
+  will-change: transform, filter;
 }
 
-@media (max-width: 768px) {
-  .avatar-container {
-    width: 200px;
-    height: 200px;
-  }
+.avatar-container:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 30px rgba(184, 134, 11, 0.4));
+  z-index: 10;
+}
+
+.avatar-container.zeus {
+  filter: drop-shadow(0 0 30px rgba(138, 43, 226, 0.5)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.2));
+}
+
+.avatar-container.zeus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+.avatar-container.kronos {
+  filter: drop-shadow(0 0 30px rgba(30, 41, 59, 0.6)) drop-shadow(0 0 10px rgba(184, 134, 11, 0.3));
+}
+
+.avatar-container.kronos:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(184, 134, 11, 0.6)) drop-shadow(0 0 20px rgba(30, 41, 59, 0.3));
+}
+
+.avatar-container.athena {
+  filter: drop-shadow(0 0 20px rgba(30, 58, 138, 0.5));
+}
+
+.avatar-container.athena:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 20px rgba(30, 58, 138, 0.8));
+}
+
+.avatar-container.hephaestus {
+  filter: drop-shadow(0 0 20px rgba(153, 27, 27, 0.6));
+}
+
+.avatar-container.hephaestus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(239, 68, 68, 0.7)) drop-shadow(0 0 20px rgba(253, 224, 71, 0.5));
+}
+
+.avatar-container.hermes {
+  filter: drop-shadow(0 0 20px rgba(20, 184, 166, 0.4));
+}
+
+.avatar-container.hermes:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(45, 212, 191, 0.6)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
+}
+
+.avatar-container.thor {
+  filter: drop-shadow(0 0 20px rgba(30, 64, 175, 0.5));
+}
+
+.avatar-container.thor:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(125, 211, 252, 0.8)) drop-shadow(0 0 20px rgba(29, 78, 216, 0.5));
+}
+
+.avatar-container.odin {
+  filter: drop-shadow(0 0 20px rgba(88, 28, 135, 0.5));
+}
+
+.avatar-container.odin:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(216, 180, 254, 0.8)) drop-shadow(0 0 20px rgba(184, 134, 11, 0.5));
+}
+
+.avatar-container.loki {
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.5));
+}
+
+.avatar-container.loki:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(52, 211, 153, 0.8)) drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+}
+
+.avatar-container.heimdall {
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
+}
+
+.avatar-container.heimdall:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(232, 121, 249, 0.6)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.8));
+}
+
+.avatar-container.dante {
+  filter: drop-shadow(0 0 20px rgba(127, 29, 29, 0.6));
+}
+
+.avatar-container.dante:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(220, 38, 38, 0.7)) drop-shadow(0 0 20px rgba(69, 10, 10, 0.8));
+}
+
+.avatar-container.fortuna {
+  filter: drop-shadow(0 0 20px rgba(5, 150, 105, 0.5));
+}
+
+.avatar-container.fortuna:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 20px rgba(16, 185, 129, 0.5));
+}
+
+.avatar-container.plutus {
+  filter: drop-shadow(0 0 20px rgba(234, 179, 8, 0.6));
+}
+
+.avatar-container.plutus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(253, 224, 71, 0.9)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+.avatar-container.daedalus {
+  filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.4));
+}
+
+.avatar-container.daedalus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(56, 189, 248, 0.8)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+.avatar-container.talos {
+  filter: drop-shadow(0 0 20px rgba(180, 83, 9, 0.6));
+}
+
+.avatar-container.talos:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(245, 158, 11, 0.7)) drop-shadow(0 0 20px rgba(120, 53, 15, 0.8));
+}
+
+.avatar-container.argus {
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+}
+
+.avatar-container.argus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(192, 132, 252, 0.8)) drop-shadow(0 0 20px rgba(76, 29, 149, 0.6));
+}
+
+.avatar-container.ra {
+  filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.6));
+}
+
+.avatar-container.ra:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(253, 224, 71, 0.9)) drop-shadow(0 0 20px rgba(185, 28, 28, 0.6));
+}
+
+.avatar-container.thoth {
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.5));
+}
+
+.avatar-container.thoth:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(52, 211, 153, 0.7)) drop-shadow(0 0 20px rgba(6, 78, 59, 0.6));
+}
+
+.avatar-container.ptah {
+  filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.5));
+}
+
+.avatar-container.ptah:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(56, 189, 248, 0.8)) drop-shadow(0 0 20px rgba(3, 105, 161, 0.6));
+}
+
+.avatar-container.helios {
+  filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.6));
+}
+
+.avatar-container.helios:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(251, 146, 60, 0.8)) drop-shadow(0 0 20px rgba(180, 83, 9, 0.6));
+}
+
+.avatar-container.heracles {
+  filter: drop-shadow(0 0 20px rgba(67, 20, 7, 0.6));
+}
+
+.avatar-container.heracles:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(120, 53, 15, 0.8)) drop-shadow(0 0 20px rgba(253, 186, 116, 0.4));
+}
+
+.avatar-container.aphrodite {
+  filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.5));
+}
+
+.avatar-container.aphrodite:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(244, 114, 182, 0.8)) drop-shadow(0 0 20px rgba(190, 24, 93, 0.6));
+}
+
+.avatar-container.aura {
+  filter: drop-shadow(0 0 20px rgba(125, 211, 252, 0.4));
+}
+
+.avatar-container.aura:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(186, 230, 253, 0.8)) drop-shadow(0 0 20px rgba(14, 165, 233, 0.5));
+}
+
+.avatar-container.sunwukong {
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.6));
+}
+
+.avatar-container.sunwukong:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(234, 179, 8, 0.8)) drop-shadow(0 0 20px rgba(153, 27, 27, 0.6));
+}
+
+.avatar-container.fenrir {
+  filter: drop-shadow(0 0 20px rgba(17, 24, 39, 0.8));
+}
+
+.avatar-container.fenrir:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(30, 58, 138, 0.8)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+.avatar-container.prometheus {
+  filter: drop-shadow(0 0 20px rgba(234, 88, 12, 0.4));
+}
+
+.avatar-container.prometheus:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(249, 115, 22, 0.8)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+.avatar-container.minerva {
+  filter: drop-shadow(0 0 20px rgba(30, 58, 138, 0.6));
+}
+
+.avatar-container.minerva:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(56, 189, 248, 0.8)) drop-shadow(0 0 20px rgba(30, 58, 138, 0.8));
+}
+
+.avatar-container.vulcan {
+  filter: drop-shadow(0 0 20px rgba(185, 28, 28, 0.6));
+}
+
+.avatar-container.vulcan:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 50px rgba(220, 38, 38, 0.8)) drop-shadow(0 0 20px rgba(127, 29, 29, 0.9));
 }
 
 /* Emblem Info */
 .emblem-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .emblem-name {
-  font-family: 'Cinzel', serif;
-  font-size: 1.5rem;
   font-weight: 700;
-  color: #F4E4A6;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  color: #FFF;
 }
 
 .emblem-role {
-  font-size: 0.875rem;
-  color: #B8941F;
+  font-size: 0.8rem;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 1px;
 }
 
-/* Sigil Glow Effects */
-.sigil-glow {
-  box-shadow: 
-    0 0 20px rgba(212, 175, 55, 0.4),
-    0 0 40px rgba(212, 175, 55, 0.2),
-    0 0 60px rgba(212, 175, 55, 0.1),
-    inset 0 0 30px rgba(212, 175, 55, 0.05);
+.avatar-container image {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform, filter;
 }
 
-.sigil-glow-greek {
-  box-shadow: 
-    0 0 20px rgba(59, 130, 246, 0.5),
-    0 0 40px rgba(59, 130, 246, 0.3),
-    0 0 60px rgba(59, 130, 246, 0.2);
+.avatar-container:hover image {
+  transform: scale(1.15) translateY(-8px);
+  filter: brightness(1.2) contrast(1.1) drop-shadow(0 15px 12px rgba(0, 0, 0, 0.9));
 }
 
-.sigil-glow-roman {
-  box-shadow: 
-    0 0 20px rgba(239, 68, 68, 0.5),
-    0 0 40px rgba(239, 68, 68, 0.3),
-    0 0 60px rgba(239, 68, 68, 0.2);
+.avatar-container:active image {
+  transform: scale(0.95) translateY(2px);
+  filter: brightness(0.7) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+  transition: all 0.1s ease-out;
 }
 
-.sigil-glow-norse {
-  box-shadow: 
-    0 0 20px rgba(6, 182, 212, 0.5),
-    0 0 40px rgba(6, 182, 212, 0.3),
-    0 0 60px rgba(6, 182, 212, 0.2);
-}
-
-.sigil-glow-egyptian {
-  box-shadow: 
-    0 0 20px rgba(234, 179, 8, 0.5),
-    0 0 40px rgba(234, 179, 8, 0.3),
-    0 0 60px rgba(234, 179, 8, 0.2);
-}
-
-.sigil-glow-literary {
-  box-shadow: 
-    0 0 20px rgba(16, 185, 129, 0.5),
-    0 0 40px rgba(16, 185, 129, 0.3),
-    0 0 60px rgba(16, 185, 129, 0.2);
-}
-
-/* Rotating Glow Ring Animation */
-@keyframes rotate-glow {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.rotating-glow {
-  animation: rotate-glow 8s linear infinite;
-}
-
-.rotating-glow-slow {
-  animation: rotate-glow 12s linear infinite;
-}
-
-.rotating-glow-reverse {
-  animation: rotate-glow 10s linear infinite reverse;
-}
-
-/* Sigil Container Styles */
-.sigil-container {
+.pantheon-emblem-shell {
   position: relative;
-  border-radius: 50%;
-  overflow: hidden;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
-.sigil-container::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(212, 175, 55, 0.6) 60deg,
-    transparent 120deg,
-    transparent 240deg,
-    rgba(212, 175, 55, 0.6) 300deg,
-    transparent 360deg
+.pantheon-emblem-shell .emblem-card {
+  width: 100%;
+  gap: 0;
+}
+
+.pantheon-emblem-shell .emblem-info {
+  display: none;
+}
+
+.pantheon-emblem-shell--hero .avatar-container {
+  max-width: 26rem;
+}
+
+.pantheon-emblem-shell--grid {
+  content-visibility: auto;
+  contain-intrinsic-size: 240px 240px;
+}
+
+.pantheon-emblem-shell--grid .avatar-container {
+  max-width: 14rem;
+}
+
+.pantheon-emblem-shell svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pantheon-grid-item {
+  min-width: 0;
+  height: 100%;
+}
+
+.pantheon-card {
+  contain: layout paint style;
+  backface-visibility: hidden;
+}
+
+.pantheon-filter-scroll {
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.55) transparent;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 0.75rem;
+}
+
+.pantheon-filter-scroll--chips {
+  margin-right: -0.35rem;
+  padding-bottom: 0.85rem;
+  padding-right: 0.65rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14px,
+    black calc(100% - 18px),
+    transparent
   );
-  animation: rotate-glow 8s linear infinite;
-  z-index: -1;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14px,
+    black calc(100% - 18px),
+    transparent
+  );
 }
 
-/* Pulse Glow Animation */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 50px rgba(212, 175, 55, 0.6), 0 0 70px rgba(212, 175, 55, 0.3);
-  }
+.pantheon-filter-scroll--chips::after {
+  content: '';
+  flex: 0 0 0.4rem;
 }
 
-.sigil-pulse {
-  animation: pulse-glow 3s ease-in-out infinite;
+.pantheon-filter-chip {
+  transform: translateZ(0);
 }
 
-/* Responsive Sigil Sizing */
-.sigil-sm {
-  width: 64px;
-  height: 64px;
+.pantheon-filter-scroll::-webkit-scrollbar {
+  height: 8px;
 }
 
-.sigil-md {
-  width: 80px;
-  height: 80px;
+.pantheon-filter-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.sigil-lg {
-  width: 120px;
-  height: 120px;
-}
-
-.sigil-xl {
-  width: 200px;
-  height: 200px;
-}
-
-.sigil-2xl {
-  width: 280px;
-  height: 280px;
+.pantheon-filter-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.85), rgba(184, 148, 31, 0.95));
+  border: 2px solid rgba(10, 10, 18, 0);
+  border-radius: 999px;
 }
 
 @media (max-width: 768px) {
-  .sigil-xl {
-    width: 160px;
-    height: 160px;
+  .avatar-container {
+    max-width: 200px;
   }
-  
-  .sigil-2xl {
-    width: 200px;
-    height: 200px;
+
+  .pantheon-emblem-shell--hero .avatar-container {
+    max-width: 20rem;
+  }
+
+  .pantheon-filter-scroll--chips {
+    margin-right: -0.2rem;
+    padding-bottom: 0.75rem;
+    padding-right: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-spin,
+  .anim-spin-rev,
+  .anim-pulse,
+  .anim-flicker {
+    animation: none !important;
   }
 }

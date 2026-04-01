@@ -1,4 +1,4 @@
-import daedalusSigil from '/sigils/daedalus.png';
+const daedalusSigil = '/sigils/daedalus.png';
 export default function DaedalusEmblem() {
   return (
     <div className="emblem-card card-daedalus">

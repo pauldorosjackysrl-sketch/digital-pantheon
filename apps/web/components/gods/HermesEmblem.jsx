@@ -1,4 +1,4 @@
-import hermesSigil from '/sigils/hermes.png';
+const hermesSigil = '/sigils/hermes.png';
 export default function HermesEmblem() {
   return (
     <div className="emblem-card card-hermes">

@@ -1,4 +1,4 @@
-import raSigil from '/sigils/ra.png';
+const raSigil = '/sigils/ra.png';
 export default function RaEmblem() {
   return (
     <div className="emblem-card card-ra">

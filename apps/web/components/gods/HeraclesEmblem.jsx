@@ -1,4 +1,4 @@
-import heraclesSigil from '/sigils/heracles.png';
+const heraclesSigil = '/sigils/heracles.png';
 export default function HeraclesEmblem() {
   return (
     <div className="emblem-card card-heracles">
